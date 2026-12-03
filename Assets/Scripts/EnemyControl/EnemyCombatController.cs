@@ -1,4 +1,3 @@
-using System.Collections;
 using EntityControl;
 using UnityEngine;
 
@@ -9,6 +8,10 @@ namespace EnemyControl
         private EnemyController enemyController;
         private EnemyMoveController enemyMove;
         private EnemyCollisionController enemyCollision;
+        private float originalMoveSpeed;
+        private float originalBattleSpeed;
+        private float originalAnimSpeed;
+        private bool hasActiveSlowDown;
 
         protected override void Awake()
         {
@@ -24,23 +27,24 @@ namespace EnemyControl
             base.PreformAttack();
         }
 
-        protected override IEnumerator SlowDownEntityCo(float duration, float slowMultiplier)
+        protected override void OnSlowDownEffectsChanged(float speedMultiplier)
         {
-            float originalMoveSpeed = enemyMove.moveSpeed;
-            float originalBattleSpeed = enemyController.battleMoveSpeed;
-            float originalAnimSpeed = enemyMove.moveAnimSpeedMultiplier;
+            if (!hasActiveSlowDown && !Mathf.Approximately(speedMultiplier, 1f))
+            {
+                originalMoveSpeed = enemyMove.moveSpeed;
+                originalBattleSpeed = enemyController.battleMoveSpeed;
+                originalAnimSpeed = enemyMove.moveAnimSpeedMultiplier;
+                hasActiveSlowDown = true;
+            }
 
-            float speedMultiplier = 1 - slowMultiplier;
+            if (!hasActiveSlowDown) return;
 
-            enemyMove.moveSpeed *= speedMultiplier;
-            enemyController.battleMoveSpeed *= slowMultiplier;
-            enemyMove.moveAnimSpeedMultiplier *= speedMultiplier;
+            enemyMove.moveSpeed = originalMoveSpeed * speedMultiplier;
+            enemyController.battleMoveSpeed = originalBattleSpeed * speedMultiplier;
+            enemyMove.moveAnimSpeedMultiplier = originalAnimSpeed * speedMultiplier;
 
-            yield return new WaitForSeconds(duration);
-
-            enemyMove.moveSpeed = originalMoveSpeed;
-            enemyController.battleMoveSpeed = originalBattleSpeed;
-            enemyMove.moveAnimSpeedMultiplier = originalAnimSpeed;
+            if (Mathf.Approximately(speedMultiplier, 1f))
+                hasActiveSlowDown = false;
         }
     }
 }

@@ -1,5 +1,4 @@
 using System;
-using System.Collections;
 using System.Collections.Generic;
 using EntityControl;
 using Interface;
@@ -15,6 +14,12 @@ namespace PlayerControl
         private PlayerMoveController moveController;
         private PlayerCollisionController collisionController;
         private PlayerController playerController;
+        private float originalMoveSpeed;
+        private float originalJumpForce;
+        private Vector2 originalWallJump;
+        private Vector2 originalJumpAttack;
+        private Vector2[] originalAttackVelocity;
+        private bool hasActiveSlowDown;
 
         protected override void Awake()
         {
@@ -47,42 +52,35 @@ namespace PlayerControl
 
         public float GetCounterRecoveryDuration() => counterRecovery;
 
-        protected override IEnumerator SlowDownEntityCo(float duration, float slowMultiplier)
+        protected override void OnSlowDownEffectsChanged(float speedMultiplier)
         {
-            float originalMoveSpeed = moveController.moveSpeed;
-            float originalJumpForce = moveController.jumpForce;
-            Vector2 originalWallJump = moveController.wallJumpAngle;
-            Vector2 originalJumpAttack = playerController.jumpAttackVelocity;
-            Vector2[] originalAttackVelocity = new Vector2[playerController.attackVelocity.Length];
-            Array.Copy(
-                playerController.attackVelocity, 
-                originalAttackVelocity, 
-                playerController.attackVelocity.Length);
-            
-            float speedMultiplier = 1 - slowMultiplier;
-            
-            moveController.moveSpeed *= speedMultiplier;
-            moveController.jumpForce *= speedMultiplier;
-            moveController.wallJumpAngle *= speedMultiplier;
-            playerController.jumpAttackVelocity *= speedMultiplier;
-            playerController.jumpAttackVelocity *= speedMultiplier;
-
-            for (int i = 0; i < playerController.attackVelocity.Length; i++)
+            if (!hasActiveSlowDown && !Mathf.Approximately(speedMultiplier, 1f))
             {
-                playerController.attackVelocity[i] *= speedMultiplier;
+                originalMoveSpeed = moveController.moveSpeed;
+                originalJumpForce = moveController.jumpForce;
+                originalWallJump = moveController.wallJumpAngle;
+                originalJumpAttack = playerController.jumpAttackVelocity;
+                originalAttackVelocity = new Vector2[playerController.attackVelocity.Length];
+                Array.Copy(
+                    playerController.attackVelocity,
+                    originalAttackVelocity,
+                    playerController.attackVelocity.Length);
+                hasActiveSlowDown = true;
             }
 
-            yield return new WaitForSeconds(duration);
+            if (!hasActiveSlowDown) return;
 
-            moveController.moveSpeed = originalMoveSpeed;
-            moveController.jumpForce = originalJumpForce;
-            moveController.wallJumpAngle = originalWallJump;
-            playerController.jumpAttackVelocity = originalJumpAttack;
-            
+            moveController.moveSpeed = originalMoveSpeed * speedMultiplier;
+            moveController.jumpForce = originalJumpForce * speedMultiplier;
+            moveController.wallJumpAngle = originalWallJump * speedMultiplier;
+            playerController.jumpAttackVelocity = originalJumpAttack * speedMultiplier;
             for (int i = 0; i < playerController.attackVelocity.Length; i++)
             {
-                playerController.attackVelocity[i] *= originalAttackVelocity[i];
+                playerController.attackVelocity[i] = originalAttackVelocity[i] * speedMultiplier;
             }
+
+            if (Mathf.Approximately(speedMultiplier, 1f))
+                hasActiveSlowDown = false;
         }
     }
 }

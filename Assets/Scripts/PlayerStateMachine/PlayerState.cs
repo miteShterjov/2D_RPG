@@ -35,6 +35,15 @@ namespace PlayerStateMachine
             {
                 StateMachine.ChangeState(Player.SprintState);
             }
+            
+            if (Player.playerMove.InputActions.Player.UltimateCast.WasPressedThisFrame() 
+                && skillsManager.DomainExpansion.CanUseSkill())
+            {
+                if (skillsManager.DomainExpansion.InstantDomain()) skillsManager.DomainExpansion.CreateDomain();
+                else StateMachine.ChangeState(Player.DomainExpandState);
+                
+                skillsManager.DomainExpansion.SetSkillOnCooldown();
+            }
         }
 
         protected override void UpdateAnimationParams()

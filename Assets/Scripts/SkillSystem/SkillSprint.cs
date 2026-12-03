@@ -8,7 +8,7 @@ namespace SkillSystem
         [Header("Sprint Cooldown")]
         [SerializeField, Min(1)] private int maxSprintCharges = 2;
         [SerializeField, Min(0f)] private float defaultSprintCooldown = 2f;
-
+        
         private int currentSprintCharges;
 
         protected override void Awake()
@@ -54,11 +54,7 @@ namespace SkillSystem
             skillsManager.Shard.CreateRawShard();
         }
 
-        private static void CreateClone()
-        {
-            print("Creating time echo");
-            //todo: create time echo logic
-        }
+        private void CreateClone() => skillsManager.TimeEcho.CreateTimeEcho();
 
         private IEnumerator RefreshSprintCharges()
         {

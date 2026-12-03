@@ -17,3 +17,18 @@ MonoBehaviour:
   description: 'When the time echo dies from enemy attacks, it releases a healing
     wisp that moves towards your and heals you on contact. '
   icon: {fileID: -1175930857, guid: 1c6a03e1e81a229f9a32a0c9925abc9c, type: 3}
+  isUnlockedByDefault: 0
+  skillType: 1
+  upgradeData:
+    upgradeType: 19
+    cooldown: 10
+    damageScaleData:
+      physicalDamage: 1
+      elementalDamage: 1
+      chillDuration: 3
+      chillSlowMultiplier: 0.2
+      burnDuration: 3
+      burnDamageScale: 1
+      shockDuration: 3
+      shockDamageScale: 1
+      shockChargeScale: 0.4

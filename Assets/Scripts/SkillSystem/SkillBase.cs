@@ -49,7 +49,7 @@ namespace SkillSystem
         
         public void ResetCooldown() => lastTimeUsed = Time.time;
         
-        public void ResetCooldownBy(float reduction) => lastTimeUsed -= reduction;
+        public void ReduceCooldownBy(float reduction) => lastTimeUsed -= reduction;
         
         public void SetSkillOnCooldown() => lastTimeUsed = Time.time;
         

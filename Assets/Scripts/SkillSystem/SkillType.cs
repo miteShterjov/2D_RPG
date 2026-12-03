@@ -2,6 +2,6 @@ namespace SkillSystem
 {
     public enum SkillType
     {
-        Sprint, TimeEcho, TimeShard, SwordThrow
+        Sprint, TimeEcho, TimeShard, SwordThrow, DomainExpansion
     }
 }

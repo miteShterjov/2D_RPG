@@ -17,6 +17,9 @@ namespace PlayerControl
         public float attackVelocityDuration = 0.1f;
         public float comboAttackResetTime = 1f;
         private Coroutine _queuedAttackCo;
+        [Header("Ultimate ability details")] 
+        public float riseSpeed = 25f;
+        public float riseMaxDistance = 3;
         
         #region Player Controllers
 
@@ -44,6 +47,7 @@ namespace PlayerControl
         public PLayerJumpAttackState JumpAttackState;
         public PlayerCounterAttack CounterAttack;
         public PlayerSwordThrowState SwordThrowState;
+        public PlayerDomainExpandState DomainExpandState;
         private PlayerDeathState deathState;
 
         #endregion
@@ -60,6 +64,7 @@ namespace PlayerControl
         private const string DeathAnimConst = "death";
         private const string CounterAttackAnimConst = "counterAttack";
         private const string SwordThrowAnimConst = "swordThrow";
+        private const string DomainExpandAnimConst = "jumpFall";
         
         #endregion
         
@@ -138,6 +143,7 @@ namespace PlayerControl
             deathState = new PlayerDeathState(this, StateMachine, DeathAnimConst);
             CounterAttack = new PlayerCounterAttack(this, StateMachine, CounterAttackAnimConst);
             SwordThrowState = new PlayerSwordThrowState(this, StateMachine, SwordThrowAnimConst);
+            DomainExpandState = new PlayerDomainExpandState(this, StateMachine, DomainExpandAnimConst);
         }
     }
 }

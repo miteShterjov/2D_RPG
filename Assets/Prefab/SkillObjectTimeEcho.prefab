@@ -253,6 +253,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 64
   onDeathVisual: {fileID: 7012741999792632341, guid: 26e0f9290ee47ff02a6aed45f5005934, type: 3}
+  wispMoveSpeed: 15
 --- !u!114 &1679222928702497071
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -269,6 +270,7 @@ MonoBehaviour:
   isDead: 0
   regenInterval: 1
   canRegen: 1
+  lastDamageTaken: 0
 --- !u!1 &7510341842704482043
 GameObject:
   m_ObjectHideFlags: 0

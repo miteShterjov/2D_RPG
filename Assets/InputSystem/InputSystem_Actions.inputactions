@@ -122,6 +122,15 @@
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false
+                },
+                {
+                    "name": "UltimateCast",
+                    "type": "Button",
+                    "id": "bf2b22c7-87c3-44bc-8108-c888944a4e49",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
                 }
             ],
             "bindings": [
@@ -579,11 +588,22 @@
                 {
                     "name": "",
                     "id": "d32d01fd-a3c9-4353-b3d8-9cfec2ab0658",
-                    "path": "<Keyboard>/f",
+                    "path": "<Keyboard>/r",
                     "interactions": "",
                     "processors": "",
                     "groups": ";Keyboard&Mouse",
                     "action": "SpellCast",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "8a2ae959-d2a8-49a2-b7a8-1b6352c34dab",
+                    "path": "<Keyboard>/f",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Keyboard&Mouse",
+                    "action": "UltimateCast",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

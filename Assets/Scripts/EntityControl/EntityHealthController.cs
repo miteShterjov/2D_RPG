@@ -14,6 +14,8 @@ namespace EntityControl
         [Header("Health Reget")] [SerializeField]
         private float regenInterval = 1;
         [SerializeField] private bool canRegen = true;
+
+        public float lastDamageTaken;
         
         private GeneralStats generalStats;
         private EntityVFX entityVFX;
@@ -54,8 +56,10 @@ namespace EntityControl
             float physicalDmg = damage * (1 - armorMitigation);
             
             entityVFX?.PlayKnockBackVFX(GetDirection(damageSource));
-            
+
             ReduceHealth(physicalDmg + eleDmgTaken);
+            
+            lastDamageTaken = physicalDmg + eleDmgTaken;
             return true;
         }
 
@@ -80,7 +84,7 @@ namespace EntityControl
             if (currentHealth <= 0) DoDeathSequence();
         }
         
-        private void IncreaseHealth(float regenAmount)
+        public void IncreaseHealth(float regenAmount)
         {
             if (isDead) return;
             if (generalStats == null) return;

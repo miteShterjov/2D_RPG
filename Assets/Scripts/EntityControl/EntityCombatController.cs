@@ -19,8 +19,14 @@ namespace EntityControl
 
         private EntityVFX entityVFX;
         private GeneralStats generalStats;
-        
-        private Coroutine slowDownCoroutine;
+        private readonly Dictionary<int, SlowDownEffect> slowDownEffects = new Dictionary<int, SlowDownEffect>();
+        private int nextSlowDownEffectId;
+
+        private sealed class SlowDownEffect
+        {
+            public float slowMultiplier;
+            public Coroutine expirationCoroutine;
+        }
 
         protected virtual void Awake()
         {
@@ -55,15 +61,61 @@ namespace EntityControl
             }
         }
         
-        public virtual void SlowDownEntityBy(float duration, float slowMultiplier)
+        public virtual int SlowDownEntityBy(float duration, float slowMultiplier)
         {
-            if (slowDownCoroutine != null) StopCoroutine(slowDownCoroutine);
-            slowDownCoroutine = StartCoroutine(SlowDownEntityCo(duration, slowMultiplier));
+            int effectId = nextSlowDownEffectId++;
+            SlowDownEffect effect = new SlowDownEffect { slowMultiplier = slowMultiplier };
+            slowDownEffects.Add(effectId, effect);
+            effect.expirationCoroutine = StartCoroutine(ExpireSlowDownEffect(effectId, duration));
+            UpdateSlowDownEffects();
+            return effectId;
         }
 
-        protected virtual IEnumerator SlowDownEntityCo(float duration, float slowMultiplier)
+        public virtual void ClearSlowDownEffect()
         {
-            yield return null;
+            foreach (SlowDownEffect effect in slowDownEffects.Values)
+            {
+                if (effect.expirationCoroutine != null)
+                    StopCoroutine(effect.expirationCoroutine);
+            }
+
+            slowDownEffects.Clear();
+            OnSlowDownEffectsChanged(1f);
+        }
+
+        public virtual void ClearSlowDownEffect(int effectId)
+        {
+            RemoveSlowDownEffect(effectId, true);
+        }
+
+        protected virtual void OnSlowDownEffectsChanged(float speedMultiplier)
+        {
+        }
+
+        private IEnumerator ExpireSlowDownEffect(int effectId, float duration)
+        {
+            yield return new WaitForSeconds(duration);
+            RemoveSlowDownEffect(effectId, false);
+        }
+
+        private void RemoveSlowDownEffect(int effectId, bool stopCoroutine)
+        {
+            if (!slowDownEffects.TryGetValue(effectId, out SlowDownEffect effect)) return;
+
+            slowDownEffects.Remove(effectId);
+            if (stopCoroutine && effect.expirationCoroutine != null)
+                StopCoroutine(effect.expirationCoroutine);
+
+            UpdateSlowDownEffects();
+        }
+
+        private void UpdateSlowDownEffects()
+        {
+            float strongestSlow = 0f;
+            foreach (SlowDownEffect effect in slowDownEffects.Values)
+                strongestSlow = Mathf.Max(strongestSlow, effect.slowMultiplier);
+
+            OnSlowDownEffectsChanged(1f - strongestSlow);
         }
         
         protected void GetDetectedColliders()

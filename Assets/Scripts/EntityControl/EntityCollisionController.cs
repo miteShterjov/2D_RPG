@@ -10,7 +10,7 @@ namespace EntityControl
         [Header("Collision")]
         [SerializeField] protected float groundCheckDistance = 1.4f;
         [SerializeField] protected float wallCheckDistance = 1.4f;
-        [SerializeField] protected LayerMask groundMask;
+        public LayerMask GroundMask;
         [SerializeField] protected bool isGrounded;
         [SerializeField] protected bool isWallDetected;
         [SerializeField] protected Transform primaryWallCheck;
@@ -36,18 +36,18 @@ namespace EntityControl
             isGrounded = Physics2D.Raycast(
                 transform.position, 
                 Vector2.down, groundCheckDistance, 
-                groundMask);
+                GroundMask);
 
             isWallDetected = Physics2D.Raycast(
                                  primaryWallCheck.transform.position,
                                  Vector2.right * Entity.entityMove.FacingDir,
                                  wallCheckDistance,
-                                 groundMask) &&
+                                 GroundMask) &&
                              Physics2D.Raycast(
                                  secondaryWallCheck.transform.position,
                                  Vector2.right * Entity.entityMove.FacingDir,
                                  wallCheckDistance,
-                                 groundMask);
+                                 GroundMask);
         }
         
         protected virtual void OnDrawGizmos()

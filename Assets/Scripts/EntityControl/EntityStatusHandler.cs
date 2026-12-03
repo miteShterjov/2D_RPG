@@ -19,6 +19,7 @@ namespace EntityControl
         private EntityHealthController entityHealth;
         private ElementType currentEffect = ElementType.None;
         private Coroutine electrifyCo;
+        private int chillSlowDownEffectId = -1;
         
         private void Awake()
         {
@@ -26,48 +27,6 @@ namespace EntityControl
             entityVFX = GetComponentInParent<EntityVFX>();
             generalStats = GetComponent<GeneralStats>();
             entityHealth = GetComponent<EntityHealthController>();
-        }
-
-        public bool CanEffectBeApplied(ElementType effectType)
-        {
-            // when/if fully charged discharge thunder strike
-            if (effectType == ElementType.Lightning && currentEffect == ElementType.Lightning) return true;
-            
-            return currentEffect == ElementType.None;
-        }
-
-        public void ApplyChillEffect(float duration, float moveSpeedSlowMultiplier)
-        {
-            float iceRes = generalStats.GetElementalResistance(ElementType.Ice);
-            float reduceDuration = duration * (1f - iceRes);
-            
-            StartCoroutine(ChillEffectCo(reduceDuration, moveSpeedSlowMultiplier));
-        }
-        
-        public void ApplyBurningEffect(float duration, float totalDamage)
-        {
-            float fireRes = generalStats.GetElementalResistance(ElementType.Fire);
-            float finalDmg = totalDamage * (1f - fireRes);
-            
-            StartCoroutine(BurningEffectCo(duration, finalDmg));
-        }
-
-        public void ApplyLightningEffect(float duration, float damage, float charge)
-        {
-            float lightningRes = generalStats.GetElementalResistance(ElementType.Lightning);
-            float finalCharge = charge * (1f - lightningRes);
-            
-            currentCharge += charge + finalCharge;
-            
-            if (currentCharge >= maxCharges)
-            {
-                DoThunderStrikeEffect(damage);
-                StopElectrifyEffect();
-                return;
-            }
-            
-            if (electrifyCo != null) StopCoroutine(electrifyCo);
-            electrifyCo = StartCoroutine(ElectrifyEffectCo(duration));
         }
 
         public void ApplyStatusEffect(ElementType elementType, ElementalEffectData effectData)
@@ -100,13 +59,67 @@ namespace EntityControl
             currentEffect = ElementType.None;
             currentCharge = 0;
         }
+
+        public void RemoveAllNegativeEffects()
+        {
+            StopAllCoroutines();
+            if (chillSlowDownEffectId >= 0)
+                entityCombat?.ClearSlowDownEffect(chillSlowDownEffectId);
+            chillSlowDownEffectId = -1;
+            currentEffect = ElementType.None;
+            entityVFX.StopAllStatusEffects();
+        }
+        
+        private bool CanEffectBeApplied(ElementType effectType)
+        {
+            // when/if fully charged discharge thunder strike
+            if (effectType == ElementType.Lightning && currentEffect == ElementType.Lightning) return true;
+            
+            return currentEffect == ElementType.None;
+        }
+
+        private void ApplyChillEffect(float duration, float moveSpeedSlowMultiplier)
+        {
+            float iceRes = generalStats.GetElementalResistance(ElementType.Ice);
+            float reduceDuration = duration * (1f - iceRes);
+            
+            StartCoroutine(ChillEffectCo(reduceDuration, moveSpeedSlowMultiplier));
+        }
+        
+        private void ApplyBurningEffect(float duration, float totalDamage)
+        {
+            float fireRes = generalStats.GetElementalResistance(ElementType.Fire);
+            float finalDmg = totalDamage * (1f - fireRes);
+            
+            StartCoroutine(BurningEffectCo(duration, finalDmg));
+        }
+
+        private void ApplyLightningEffect(float duration, float damage, float charge)
+        {
+            float lightningRes = generalStats.GetElementalResistance(ElementType.Lightning);
+            float finalCharge = charge * (1f - lightningRes);
+            
+            currentCharge += charge + finalCharge;
+            
+            if (currentCharge >= maxCharges)
+            {
+                DoThunderStrikeEffect(damage);
+                StopElectrifyEffect();
+                return;
+            }
+            
+            if (electrifyCo != null) StopCoroutine(electrifyCo);
+            electrifyCo = StartCoroutine(ElectrifyEffectCo(duration));
+        }
         
         private IEnumerator ChillEffectCo(float duration, float moveSpeedSlowMultiplier)
         {
-            entityCombat.SlowDownEntityBy(duration, moveSpeedSlowMultiplier);
+            chillSlowDownEffectId = entityCombat.SlowDownEntityBy(duration, moveSpeedSlowMultiplier);
             currentEffect = ElementType.Ice;
             entityVFX.PlayOnStatusVFX(duration, ElementType.Ice);
             yield return new WaitForSeconds(duration);
+            entityCombat.ClearSlowDownEffect(chillSlowDownEffectId);
+            chillSlowDownEffectId = -1;
             currentEffect = ElementType.None;
         }
 

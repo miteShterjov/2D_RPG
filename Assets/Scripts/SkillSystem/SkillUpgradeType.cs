@@ -32,6 +32,11 @@ namespace SkillSystem
         
         TimeEchoHealWisp, // When time echo dies it creates a wips that goes to player to heal it percentage of damage taken when died
         TimeEchoCleanseWisp, // Wisp will now remove negative effects from player
-        TimeEchoCooldownWisp // Wisp will reduce cooldown of all skills by N second.
+        TimeEchoCooldownWisp, // Wisp will reduce cooldown of all skills by N second.
+        
+        // ------ Domain Expansion ------
+        DomainSlowingDown, // Create an area in which you slow down enemies by 90-100% . You can freely move and fight.
+        DomainEchoSpam, // You can no longer move, but you spam enemy with Time Echo ability
+        DomainShardSpam // You can no longer move, but you spam enemy with Time Shard ability
     }
 }

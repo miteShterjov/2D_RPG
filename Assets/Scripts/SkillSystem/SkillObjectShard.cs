@@ -19,10 +19,10 @@ namespace SkillSystem
             transform.position = Vector2.MoveTowards(transform.position, target.position, speed * Time.deltaTime);
         }
 
-        public void MoveTowardsNearestTarget(float shardSpeed)
+        public void MoveTowardsNearestTarget(float shardSpeed, Transform newTarget = null)
         {
+            target = newTarget == null ? FindNearestTarget() : newTarget;
             speed = shardSpeed;
-            target = FindNearestTarget();
         }
 
         public void SetupShard(SkillShard skillShard)
@@ -34,14 +34,24 @@ namespace SkillSystem
             Invoke(nameof(ShardExplode), detonationTime);
         }
 
-        public void SetupShard(SkillShard shardManager, float detonationTime, bool canMove, float shardMoveSpeed)
+        public void SetupShard(
+            SkillShard shardManager, 
+            float detonationTime, 
+            bool canMove, 
+            float shardMoveSpeed,
+            Transform shardTarget = null)
         {
             this.shardHandler = shardManager;
             entityStats = shardHandler.player.generalStats;
             damageScaleData = shardHandler.damageScaleData;
             
             Invoke(nameof(ShardExplode), detonationTime);
-            if (canMove) MoveTowardsNearestTarget(shardMoveSpeed);
+            if (canMove) MoveTowardsNearestTarget(shardMoveSpeed, shardTarget);
+        }
+
+        public void SetupShard()
+        {
+            
         }
         
         public void ShardExplode()

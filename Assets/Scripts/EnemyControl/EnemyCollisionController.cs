@@ -33,7 +33,7 @@ namespace EnemyControl
         public void HandlePlayerDetection()
         {
             RaycastHit2D hit = Physics2D.Raycast(transform.position, Vector2.right * Entity.entityMove.FacingDir,
-                aggroRange, playerMask | groundMask);
+                aggroRange, playerMask | GroundMask);
             bool hitPlayer = hit.collider != null && hit.collider.gameObject.layer == LayerMask.NameToLayer(PlayerTag);
             if (hitPlayer)
             {
@@ -47,21 +47,21 @@ namespace EnemyControl
 
         private void HandleGroundCollision()
         {
-            isGrounded = Physics2D.Raycast(primaryGroundCheck.position, Vector2.down, groundCheckDistance, groundMask);
+            isGrounded = Physics2D.Raycast(primaryGroundCheck.position, Vector2.down, groundCheckDistance, GroundMask);
         }
 
         private void HandleWallCollision()
         {
             isWallDetected =
                 Physics2D.Raycast(primaryWallCheck.transform.position, Vector2.right * Entity.entityMove.FacingDir,
-                    wallCheckDistance, groundMask) && Physics2D.Raycast(secondaryWallCheck.transform.position,
-                    Vector2.right * Entity.entityMove.FacingDir, wallCheckDistance, groundMask);
+                    wallCheckDistance, GroundMask) && Physics2D.Raycast(secondaryWallCheck.transform.position,
+                    Vector2.right * Entity.entityMove.FacingDir, wallCheckDistance, GroundMask);
         }
 
         private void HandlePlayerCollision()
         {
             RaycastHit2D hit = Physics2D.Raycast(transform.position, Vector2.right * Entity.entityMove.FacingDir,
-                aggroRange, playerMask | groundMask);
+                aggroRange, playerMask | GroundMask);
             bool hitPlayer = hit.collider != null && hit.collider.gameObject.layer == LayerMask.NameToLayer(PlayerTag);
             if (hitPlayer)
             {

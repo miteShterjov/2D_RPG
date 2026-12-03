@@ -1,3 +1,5 @@
+using EntityControl;
+using PlayerControl;
 using UnityEngine;
 
 namespace SkillSystem
@@ -8,6 +10,7 @@ namespace SkillSystem
         [SerializeField] private float groundCheckDistance = 1.5f;
         [SerializeField] private LayerMask whatIsGround;
         [SerializeField] private GameObject onDeathVisual;
+        [SerializeField] private float wispMoveSpeed = 15f;
 
         public int MaxAttacks { get; private set; }
 
@@ -16,6 +19,12 @@ namespace SkillSystem
         private bool isDying;
         private const int MaxAnimationAttacks = 3;
         private TrailRenderer wispTrail;
+        private Transform playerTransform;
+        private bool shouldMoveToPlayer;
+        private EntityHealthController playerHealth;
+        private PlayerSkillsManager skillsManager;
+        private EntityStatusHandler statusHandler;
+        private SkillObjectHealth echoHealth;
         
         private static readonly int YVelocity = Animator.StringToHash("yVelocity");
         private static readonly int Attack1State = Animator.StringToHash("Base Layer.Attack1");
@@ -26,12 +35,17 @@ namespace SkillSystem
         {
             base.Awake();
             wispTrail = GetComponentInChildren<TrailRenderer>();
+            echoHealth = GetComponent<SkillObjectHealth>();
         }
 
         private void Update()
         {
-            animator.SetFloat(YVelocity, rb.linearVelocity.y);
-            StopHorizontalMovement();
+            if (shouldMoveToPlayer) HandleWispMovement();
+            else
+            {
+                animator.SetFloat(YVelocity, rb.linearVelocity.y);  
+                StopHorizontalMovement();
+            }
         }
 
         public void SetupEcho(SkillTimeEcho timeEcho)
@@ -39,6 +53,15 @@ namespace SkillSystem
             echoManager = timeEcho;
             entityStats = timeEcho.player.generalStats;
             damageScaleData = timeEcho.damageScaleData;
+            playerTransform = timeEcho.player.transform;
+            playerHealth = playerTransform.GetComponent<EntityHealthController>();
+            skillsManager = timeEcho.skillsManager;
+            statusHandler = playerTransform.GetComponent<EntityStatusHandler>();
+
+            if (playerHealth == null) Debug.LogError($"{name}: Can't find player health controller", this);
+            if (skillsManager == null) Debug.LogError($"{name}: Can't find player skills manager", this);
+            if (statusHandler == null) Debug.LogError($"{name}: Can't find player status handler", this);
+            
             MaxAttacks = Mathf.Clamp(echoManager.GetMaxAttacks(), 0, MaxAnimationAttacks);
             
             FlipSpriteTowardTarget();
@@ -54,8 +77,16 @@ namespace SkillSystem
             if (isDying) return;
             isDying = true;
             CancelInvoke(nameof(HandleEchoDeath));
+            
             Instantiate(onDeathVisual, transform.position, Quaternion.identity);
-            Destroy(gameObject);
+            if (echoManager.ShouldBeWisp())
+            {
+                shouldMoveToPlayer = true;
+                animator.gameObject.SetActive(false);
+                wispTrail.gameObject.SetActive(true);
+                rb.simulated = false;
+            }
+            else Destroy(gameObject);
         }
 
         public void PreformAttack()
@@ -107,7 +138,33 @@ namespace SkillSystem
         private void FlipSpriteTowardTarget()
         {
             Transform target = FindNearestTarget();
-            if (target.position.x < transform.position.x) transform.Rotate(0, 180, 0);
+            if (target != null && target.position.x < transform.position.x) transform.Rotate(0, 180, 0);
+        }
+        
+        private void HandleWispMovement()
+        {
+            transform.position = Vector2.MoveTowards(
+                transform.position, 
+                playerTransform.position, 
+                wispMoveSpeed * Time.deltaTime);
+
+            if (Vector2.Distance(transform.position, playerTransform.position) < 0.5f)
+            {
+                HandlePlayerTouch();
+                Destroy(gameObject);
+            }
+        }
+
+        private void HandlePlayerTouch()
+        {
+            float healAmount = echoHealth.lastDamageTaken * echoManager.GetPercentOfDamageHeal();
+            playerHealth.IncreaseHealth(healAmount);
+            Debug.Log("Player healed for: " + healAmount);
+            
+            float cooldownToReduce = echoManager.GetCooldownReducedInSeconds();
+            skillsManager.ReduceAllSkillsCooldown(cooldownToReduce);
+            
+            if (echoManager.CanRemoveNegativeEffect()) statusHandler.RemoveAllNegativeEffects();
         }
 
     }
