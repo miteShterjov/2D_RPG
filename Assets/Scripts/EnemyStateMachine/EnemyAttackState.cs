@@ -20,7 +20,7 @@ namespace EnemyStateMachine
         public override void Update()
         {
             base.Update();
-            if(TriggerCalled) StateMachine.ChangeState(Enemy.BattleState);
+            if(triggerCalled) stateMachine.ChangeState(Enemy.battleState);
         }
     }
 }

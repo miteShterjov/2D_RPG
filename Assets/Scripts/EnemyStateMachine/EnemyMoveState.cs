@@ -21,7 +21,7 @@ namespace EnemyStateMachine
         public override void Update()
         {
             base.Update();
-            if (StateMachine.CurrentState == Enemy.BattleState) return;
+            if (stateMachine.CurrentState == Enemy.battleState) return;
             
             Enemy.entityMove.SetVelocity(
                 Enemy.enemyMove.moveSpeed * Enemy.enemyMove.FacingDir,
@@ -30,8 +30,8 @@ namespace EnemyStateMachine
 
             if (!Enemy.entityCollision.IsGrounded || Enemy.enemyCollision.IsWallDetected)
             {
-                Enemy.enemyMove.SetVelocity(Vector3.zero.x, Rb.linearVelocity.y);
-                StateMachine.ChangeState(Enemy.IdleState);
+                Enemy.enemyMove.SetVelocity(Vector3.zero.x, rb.linearVelocity.y);
+                stateMachine.ChangeState(Enemy.idleState);
             }
         }
     }

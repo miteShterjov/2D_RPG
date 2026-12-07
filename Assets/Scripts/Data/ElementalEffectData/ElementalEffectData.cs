@@ -16,9 +16,7 @@ namespace Data.ElementalEffectData
         public float shockDamage;
         public float shockCharge;
 
-        public ElementalEffectData(
-            GeneralStats entityStats,
-            DamageScaleData damageScaleData)
+        public ElementalEffectData(GeneralStats entityStats, DamageScaleData damageScaleData)
         {
             chillDuration = damageScaleData.chillDuration;
             chillSlowEffect = damageScaleData.chillSlowMultiplier;

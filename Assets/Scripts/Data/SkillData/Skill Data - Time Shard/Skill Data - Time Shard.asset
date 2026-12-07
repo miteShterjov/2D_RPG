@@ -12,6 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c511c84cab69bf9358e7807934dd417b, type: 3}
   m_Name: Skill Data - Time Shard
   m_EditorClassIdentifier: Assembly-CSharp::SkillSystem.SkillDataSO
+  skillName: Primal Shard
+  description: 'Create a time shard filled with elemental magic. The shard will explode
+    when touched by an enemy or when time goes up. '
+  icon: {fileID: 21300000, guid: 9d037234261f399c98d497d9ec22e950, type: 3}
   skillCost: 0
   isUnlockedByDefault: 0
   skillType: 2
@@ -28,7 +32,3 @@ MonoBehaviour:
       shockDuration: 3
       shockDamageScale: 1
       shockChargeScale: 0.4
-  skillName: Time Shard
-  description: 'Create a time shard filled with elemental magic. The shard will explode
-    when touched by an enemy or when time goes up. '
-  icon: {fileID: 1621325336, guid: 1c6a03e1e81a229f9a32a0c9925abc9c, type: 3}

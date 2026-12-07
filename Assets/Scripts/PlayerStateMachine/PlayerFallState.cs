@@ -17,12 +17,12 @@ namespace PlayerStateMachine
             base.Update();
             if (Player.playerCollision.IsGrounded)
             {
-                StateMachine.ChangeState(Player.playerMove.MoveInput.x != 0 ? Player.MoveState : Player.IdleState);
+                stateMachine.ChangeState(Player.playerMove.MoveInput.x != 0 ? Player.moveState : Player.idleState);
                 return;
             }
 
             if (Player.playerCollision.IsWallDetected)
-                StateMachine.ChangeState(Player.WallSlideState);
+                stateMachine.ChangeState(Player.wallSlideState);
         }
     }
 }

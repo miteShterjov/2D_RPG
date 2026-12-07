@@ -28,28 +28,28 @@ namespace PlayerStateMachine
             
             Vector2 dirToMouse = DirectionToMouse();
             
-            Player.playerMove.SetVelocity(0, Rb.linearVelocity.y);
+            Player.playerMove.SetVelocity(0, rb.linearVelocity.y);
             Player.playerMove.HandleFlipEntitySprite(dirToMouse.x);
             skillsManager.SwordThrow.PredictTrajectory(dirToMouse);
 
             if (Player.playerMove.InputActions.Player.Attack.WasPressedThisFrame())
             {
-                Anim.SetBool(ThrowSwordPerformed, true);
+                anim.SetBool(ThrowSwordPerformed, true);
                 
                 skillsManager.SwordThrow.ConfirmTrajectory(dirToMouse);
                 skillsManager.SwordThrow.EnableDots(false);
             }
 
-            if (Player.playerMove.InputActions.Player.RangeAttack.WasReleasedThisFrame() || TriggerCalled)
+            if (Player.playerMove.InputActions.Player.RangeAttack.WasReleasedThisFrame() || triggerCalled)
             {
-                StateMachine.ChangeState(Player.IdleState);
+                stateMachine.ChangeState(Player.idleState);
             }
         }
 
         public override void Exit()
         {
             base.Exit();
-            Anim.SetBool(ThrowSwordPerformed, false);
+            anim.SetBool(ThrowSwordPerformed, false);
             
             skillsManager.SwordThrow.EnableDots(false);
         }

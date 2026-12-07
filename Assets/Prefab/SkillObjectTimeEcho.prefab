@@ -266,8 +266,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9ffe46c763d74d7abeca114252de0e1c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SkillSystem.SkillObjectHealth
-  currentHealth: 0
+  currentHealth: 1000
   isDead: 0
+  canTakeDamage: 1
   regenInterval: 1
   canRegen: 1
   lastDamageTaken: 0

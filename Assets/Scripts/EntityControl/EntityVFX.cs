@@ -43,21 +43,22 @@ namespace EntityControl
 
         public void PlayOnHitEffect(Transform target, bool isCrit)
         {
-            if (onHitPrefab == null) return;
-            if (critPrefab == null) return;
-            
             GameObject hitPrefab = isCrit ? critPrefab : onHitPrefab;
+            if (hitPrefab == null) return;
 
             GameObject onHitEffect = Instantiate(hitPrefab, target.position, Quaternion.identity);
+
             SpriteRenderer effectRenderer = onHitEffect.GetComponentInChildren<SpriteRenderer>();
-            
-            if (effectRenderer) effectRenderer.color = onHitEffectColor;
-            else if (effectRenderer == null)
+            if (effectRenderer == null)
             {
-                Debug.LogError("No SpriteRenderer found on hit effect prefab");
+                Debug.LogError("No SpriteRenderer found on hit effect prefab", hitPrefab);
+                Destroy(onHitEffect);
                 return;
             }
-            if (entityMove != null && entityMove.FacingDir < 0 && isCrit)
+
+            effectRenderer.color = onHitEffectColor;
+
+            if (isCrit && entityMove != null && entityMove.FacingDir < 0)
                 onHitEffect.transform.Rotate(0, 180, 0);
         }
     

@@ -16,33 +16,33 @@ namespace PlayerStateMachine
         {
             base.Update();
             
-            if (Rb.linearVelocity.y < 0 && !Player.playerCollision.IsGrounded)
+            if (rb.linearVelocity.y < 0 && !Player.playerCollision.IsGrounded)
             {
-                StateMachine.ChangeState(Player.FallState);
+                stateMachine.ChangeState(Player.fallState);
                 return;
             }
             
             if (Player.playerMove.InputActions.Player.Jump.WasPressedThisFrame()) 
             {
-                StateMachine.ChangeState(Player.JumpState);
+                stateMachine.ChangeState(Player.jumpState);
                 return;
             }
             
             if (Player.playerMove.InputActions.Player.Attack.WasPressedThisFrame())
             {
-                StateMachine.ChangeState(Player.BasicAttackState);
+                stateMachine.ChangeState(Player.basicAttackState);
                 return;
             }
             
             if (Player.playerMove.InputActions.Player.CounterAttack.WasPressedThisFrame())
             {
-                StateMachine.ChangeState(Player.CounterAttack);
+                stateMachine.ChangeState(Player.counterAttack);
             }
 
             if (Player.playerMove.InputActions.Player.RangeAttack.WasPressedThisFrame() 
                 && skillsManager.SwordThrow.CanUseSkill())
             {
-                StateMachine.ChangeState(Player.SwordThrowState);
+                stateMachine.ChangeState(Player.swordThrowState);
             }
         }
     }

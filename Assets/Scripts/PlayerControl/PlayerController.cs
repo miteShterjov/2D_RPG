@@ -16,7 +16,7 @@ namespace PlayerControl
         public Vector2 jumpAttackVelocity;
         public float attackVelocityDuration = 0.1f;
         public float comboAttackResetTime = 1f;
-        private Coroutine _queuedAttackCo;
+        private Coroutine queuedAttackCo;
         [Header("Ultimate ability details")] 
         public float riseSpeed = 25f;
         public float riseMaxDistance = 3;
@@ -26,7 +26,7 @@ namespace PlayerControl
         public PlayerMoveController playerMove;
         public PlayerCollisionController playerCollision;
         public PlayerCombatController playerCombat;
-        public PlayerHealthController playerHealth;
+        public EntityHealthController playerHealth;
         
         public EntityStatusHandler statusHandler;
         public PlayerSkillsManager skillsManager;
@@ -36,18 +36,18 @@ namespace PlayerControl
 
         #region  PlayerStates
         
-        public PlayerIdleState IdleState;
-        public PlayerMoveState MoveState;
-        public PlayerJumpState JumpState;
-        public PlayerFallState FallState;
-        public PlayerWallSlide WallSlideState;
-        public PlayerWallJump WallJump;
-        public PlayerSprintState SprintState;
-        public PlayerBasicAttackState BasicAttackState;
-        public PLayerJumpAttackState JumpAttackState;
-        public PlayerCounterAttack CounterAttack;
-        public PlayerSwordThrowState SwordThrowState;
-        public PlayerDomainExpandState DomainExpandState;
+        public PlayerIdleState idleState;
+        public PlayerMoveState moveState;
+        public PlayerJumpState jumpState;
+        public PlayerFallState fallState;
+        public PlayerWallSlide wallSlideState;
+        public PlayerWallJump wallJump;
+        public PlayerSprintState sprintState;
+        public PlayerBasicAttackState basicAttackState;
+        public PLayerJumpAttackState jumpAttackState;
+        public PlayerCounterAttack counterAttack;
+        public PlayerSwordThrowState swordThrowState;
+        public PlayerDomainExpandState domainExpandState;
         private PlayerDeathState deathState;
 
         #endregion
@@ -75,7 +75,7 @@ namespace PlayerControl
             skillsManager = GetComponent<PlayerSkillsManager>();
             playerVFX = GetComponent<PlayerVFX>();
 
-            StateMachine = new StateMachine();
+            stateMachine = new StateMachine();
 
             InitPlayerStates();
             InitPlayerControllers();
@@ -83,42 +83,40 @@ namespace PlayerControl
 
         protected void Start()
         {
-            StateMachine.Initialize(IdleState);
+            stateMachine.Initialize(idleState);
         }
 
         protected void OnDisable()
         {
-            if (_queuedAttackCo != null)
-            {
-                StopCoroutine(_queuedAttackCo);
-                _queuedAttackCo = null;
-            }
+            if (queuedAttackCo == null) return;
+            StopCoroutine(queuedAttackCo);
+            queuedAttackCo = null;
         }
 
         protected override void Update()
         {
             base.Update();
-            StateMachine.UpdateActiveState();
+            stateMachine.UpdateActiveState();
         }
         
         public override void EntityDeath()
         {
             base.EntityDeath();
             OnPlayerDeath?.Invoke();
-            StateMachine.ChangeState(deathState);
+            stateMachine.ChangeState(deathState);
         }
 
         public void EnterAttackStateWithDelay()
         {
-            if (_queuedAttackCo != null) StopCoroutine(_queuedAttackCo);
-            _queuedAttackCo = StartCoroutine(EnterAttackStateWithDelayCo());
+            if (queuedAttackCo != null) StopCoroutine(queuedAttackCo);
+            queuedAttackCo = StartCoroutine(EnterAttackStateWithDelayCo());
         }
 
         private IEnumerator EnterAttackStateWithDelayCo()
         {
             yield return new WaitForEndOfFrame();
-            _queuedAttackCo = null;
-            StateMachine.ChangeState(BasicAttackState);
+            queuedAttackCo = null;
+            stateMachine.ChangeState(basicAttackState);
         }
         
         private void InitPlayerControllers()
@@ -126,24 +124,24 @@ namespace PlayerControl
             playerMove = GetComponent<PlayerMoveController>();
             playerCollision = GetComponent<PlayerCollisionController>();
             playerCombat = GetComponent<PlayerCombatController>();
-            playerHealth = GetComponent<PlayerHealthController>();
+            playerHealth = GetComponent<EntityHealthController>();
         }
         
         private void InitPlayerStates()
         {
-            IdleState = new PlayerIdleState(this, StateMachine, IdleAnimConst);
-            MoveState = new PlayerMoveState(this, StateMachine, MoveAnimConst);
-            JumpState = new PlayerJumpState(this, StateMachine, JumpFallAnimConst);
-            FallState = new PlayerFallState(this, StateMachine, JumpFallAnimConst);
-            WallSlideState = new PlayerWallSlide(this, StateMachine, WallSlideAnimConst);
-            WallJump = new PlayerWallJump(this, StateMachine, JumpFallAnimConst);
-            SprintState = new PlayerSprintState(this, StateMachine, SprintAnimConst);
-            BasicAttackState = new PlayerBasicAttackState(this, StateMachine, BasicAttackAnimConst);
-            JumpAttackState = new PLayerJumpAttackState(this, StateMachine, JumpAttackAnimConst);
-            deathState = new PlayerDeathState(this, StateMachine, DeathAnimConst);
-            CounterAttack = new PlayerCounterAttack(this, StateMachine, CounterAttackAnimConst);
-            SwordThrowState = new PlayerSwordThrowState(this, StateMachine, SwordThrowAnimConst);
-            DomainExpandState = new PlayerDomainExpandState(this, StateMachine, DomainExpandAnimConst);
+            idleState = new PlayerIdleState(this, stateMachine, IdleAnimConst);
+            moveState = new PlayerMoveState(this, stateMachine, MoveAnimConst);
+            jumpState = new PlayerJumpState(this, stateMachine, JumpFallAnimConst);
+            fallState = new PlayerFallState(this, stateMachine, JumpFallAnimConst);
+            wallSlideState = new PlayerWallSlide(this, stateMachine, WallSlideAnimConst);
+            wallJump = new PlayerWallJump(this, stateMachine, JumpFallAnimConst);
+            sprintState = new PlayerSprintState(this, stateMachine, SprintAnimConst);
+            basicAttackState = new PlayerBasicAttackState(this, stateMachine, BasicAttackAnimConst);
+            jumpAttackState = new PLayerJumpAttackState(this, stateMachine, JumpAttackAnimConst);
+            deathState = new PlayerDeathState(this, stateMachine, DeathAnimConst);
+            counterAttack = new PlayerCounterAttack(this, stateMachine, CounterAttackAnimConst);
+            swordThrowState = new PlayerSwordThrowState(this, stateMachine, SwordThrowAnimConst);
+            domainExpandState = new PlayerDomainExpandState(this, stateMachine, DomainExpandAnimConst);
         }
     }
 }

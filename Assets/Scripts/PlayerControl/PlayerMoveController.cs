@@ -45,10 +45,10 @@ namespace PlayerControl
             InputActions.UI.ToggleSkillTreeUI.performed += context => 
                 uiHandler.ToggleSkillTree();
 
-            InputActions.Player.SpellCast.performed += ctx => 
+            InputActions.ActionBar.PrimalShard.performed += ctx => 
                 playerController.skillsManager.Shard.TryUseSkill();
             
-            InputActions.Player.SpellCast.performed += ctx => 
+            InputActions.ActionBar.VoidShadow .performed += ctx => 
                 playerController.skillsManager.TimeEcho.TryUseSkill();
         }
         

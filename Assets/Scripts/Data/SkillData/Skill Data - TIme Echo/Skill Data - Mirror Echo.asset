@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SkillSystem.SkillDataSO
   skillName: Mirror Echo
   description: 'The Echo has a 30% chance to create another Echo when attacking. '
-  icon: {fileID: 1076341514, guid: 1c6a03e1e81a229f9a32a0c9925abc9c, type: 3}
+  icon: {fileID: 21300000, guid: 74c821a561485ff96a558bbaa62dfd93, type: 3}
   skillCost: 2
   isUnlockedByDefault: 0
   skillType: 1

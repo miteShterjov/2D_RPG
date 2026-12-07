@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SkillSystem.SkillDataSO
   skillName: Echo Barrage
   description: The Time echo can preform 3 attacks.
-  icon: {fileID: 494108148, guid: 1c6a03e1e81a229f9a32a0c9925abc9c, type: 3}
+  icon: {fileID: 21300000, guid: d3e44146b87634e7e979552b24d57c6b, type: 3}
   skillCost: 2
   isUnlockedByDefault: 0
   skillType: 1

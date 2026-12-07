@@ -10,6 +10,7 @@ namespace UI
         [ Header("Skill ToolTip")]
         [SerializeField] private TextMeshProUGUI skillName;
         [SerializeField] private TextMeshProUGUI skillDescription;
+        [SerializeField] private TextMeshProUGUI skillCooldown;
         [SerializeField] private TextMeshProUGUI skillRequirements;
         [Space]
         [SerializeField] private string metConditionsHexColor = "#00FF00";
@@ -44,8 +45,18 @@ namespace UI
             base.ShowToolTip(show, targetRectTransform);
             if (!show) return;
 
+            if (!treeNode || !treeNode.skillData)
+            {
+                Debug.LogError("Cannot display a skill tooltip without a configured skill data asset.", this);
+                base.ShowToolTip(false, targetRectTransform);
+                return;
+            }
+
             skillName.text = treeNode.skillData.skillName;
             skillDescription.text = treeNode.skillData.description;
+            skillCooldown.text = treeNode.skillData.upgradeData != null
+                ? $"Skill cooldown: {treeNode.skillData.upgradeData.cooldown} sec."
+                : "Skill cooldown: Not configured.";
             
             string skillLockedOut = $"<color={importantInfoColor}><b>{lockedOutSkillFlavour}</b></color>";
             string requirements = treeNode.isLocked ? skillLockedOut : GetRequirements(treeNode.skillData.skillCost, treeNode.neededNodes, treeNode.conflictedNodes);
@@ -70,15 +81,18 @@ namespace UI
             sb.AppendLine("Requirements:");
             sb.AppendLine(finalCostText);
             
-            foreach (UITreeNode node in neededNodes)
+            if (neededNodes != null)
             {
-                if (node == null || node.skillData == null)
+                foreach (UITreeNode node in neededNodes)
                 {
-                    Debug.LogWarning("Null node or skillData in neededNodes", this);
-                    continue;
+                    if (node == null || node.skillData == null)
+                    {
+                        Debug.LogWarning("Null node or skillData in neededNodes", this);
+                        continue;
+                    }
+                    string nodeColor = node.isUnlocked ? metConditionsHexColor : unmetConditionsHexColor;
+                    sb.AppendLine($"<color={nodeColor}> -{node.skillData.skillName}.</color>");
                 }
-                string nodeColor = node.isUnlocked ? metConditionsHexColor : unmetConditionsHexColor;
-                sb.AppendLine($"<color={nodeColor}> -{node.skillData.skillName}.</color>");
             }
 
             if (conflictingNodes is { Length: > 0 })

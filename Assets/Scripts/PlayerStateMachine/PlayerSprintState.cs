@@ -13,7 +13,7 @@ namespace PlayerStateMachine
             player, stateMachine, animBoolName)
         { }
 
-        private float _originalGravityScale;
+        private float originalGravityScale;
 
         public override void Enter()
         {
@@ -23,8 +23,10 @@ namespace PlayerStateMachine
             
             stateTimer = Player.playerMove.sprintDuration;
             
-            _originalGravityScale = Player.playerMove.rb.gravityScale;
+            originalGravityScale = Player.playerMove.rb.gravityScale;
             Player.playerMove.rb.gravityScale = 0;
+            
+            Player.playerHealth.SetCanTakeDamage(false);
         }
         
         public override void Update()
@@ -38,8 +40,8 @@ namespace PlayerStateMachine
 
             if (stateTimer <= 0)
             {
-                if (Player.playerCollision.IsGrounded) StateMachine.ChangeState(Player.IdleState);
-                else StateMachine.ChangeState(Player.FallState);
+                if (Player.playerCollision.IsGrounded) stateMachine.ChangeState(Player.idleState);
+                else stateMachine.ChangeState(Player.fallState);
             }
             
         }
@@ -49,15 +51,16 @@ namespace PlayerStateMachine
             base.Exit();
             skillsManager.Sprint.OnEndEffect();
             Player.playerMove.SetVelocity(Vector2.zero);
-            Player.playerMove.rb.gravityScale = _originalGravityScale;
+            Player.playerMove.rb.gravityScale = originalGravityScale;
+            Player.playerHealth.SetCanTakeDamage(true);
         }
         
         private void CancelSprintWhenNeeded()
         {
             if (Player.playerCollision.IsWallDetected)
             {
-                if (Player.playerCollision.IsGrounded) StateMachine.ChangeState(Player.IdleState);
-                else StateMachine.ChangeState(Player.WallSlideState);
+                if (Player.playerCollision.IsGrounded) stateMachine.ChangeState(Player.idleState);
+                else stateMachine.ChangeState(Player.wallSlideState);
             }
         }
     }

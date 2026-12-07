@@ -4,17 +4,17 @@ namespace EntityControl
 {
     public class EntityAnimTriggersHandler : MonoBehaviour
     {
-        private EntityController _entity;
-        private EntityCombatController _entityCombat;
+        private EntityController entity;
+        private EntityCombatController entityCombat;
 
         protected virtual void Awake()
         {
-            _entity = GetComponentInParent<EntityController>();
-            _entityCombat = GetComponentInParent<EntityCombatController>();
+            entity = GetComponentInParent<EntityController>();
+            entityCombat = GetComponentInParent<EntityCombatController>();
         }
 
-        public void CurrentStateAnimTrigger() => _entity.CallAnimTrigger();
+        public void CurrentStateAnimTrigger() => entity.CallAnimTrigger();
 
-        public void AttackTrigger() => _entityCombat.PreformAttack();
+        public void AttackTrigger() => entityCombat.PreformAttack();
     }
 }

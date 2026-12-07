@@ -1,5 +1,5 @@
-using System;
 using PlayerControl;
+using TMPro;
 using UnityEngine;
 
 namespace UI
@@ -9,11 +9,12 @@ namespace UI
         [ Header("Skill Tree")]
         [SerializeField] private int skillPoints;
         [SerializeField] private UITreeConnectionHandler[] parentNodes;
-        public PlayerSkillsManager SkillsManager;
+        [SerializeField] private TextMeshProUGUI skillPointsText;
+        [HideInInspector]public PlayerSkillsManager skillsManager;
 
         private void Awake()
         {
-            SkillsManager = FindAnyObjectByType<PlayerSkillsManager>();
+            skillsManager = FindAnyObjectByType<PlayerSkillsManager>();
         }
 
         private void Start()
@@ -21,27 +22,55 @@ namespace UI
             UpdateAllConnections();
         }
 
+        private void Update()
+        {
+            UpdateSkillPointsDisplay();
+        }
+
         public bool HasEnoughSkillPoints(int cost) => skillPoints >= cost;
         public void SpendSkillPoints(int cost) => skillPoints -= cost;
         
         public void AddSkillPoints(int points) => skillPoints += points;
 
+        public void UpdateSkillPointsDisplay() => skillPointsText.text = $"Points to spend: {skillPoints}";
+
         [ContextMenu("Reset Skills Tree")]
         public void RefundAllSkillPoints()
         {
-            UITreeNode skillNodes = GetComponentInChildren<UITreeNode>();
-            foreach (UITreeNode node in skillNodes)
+            if (!skillsManager)
             {
-                node.RefundsSkillPoints();
+                Debug.LogError("Cannot reset the skill tree because PlayerSkillsManager is missing.", this);
+                return;
             }
+
+            UpdateAllConnections();
+            UITreeNode[] skillNodes = GetComponentsInChildren<UITreeNode>(true);
+            int refundedPoints = 0;
+
+            foreach (UITreeNode node in skillNodes)
+                refundedPoints += node.ResetNodeState();
+
+            skillPoints += refundedPoints;
+            skillsManager.ResetSkillUpgrades();
+
+            foreach (UITreeNode node in skillNodes)
+                node.UnlockDefaultSkill();
+
+            UpdateAllConnections();
         }
         
         [ContextMenu("Update All Connections")]
         public void UpdateAllConnections()
         {
+            if (parentNodes == null)
+            {
+                Debug.LogWarning("No parent nodes are configured for the skill tree.", this);
+                return;
+            }
+
             foreach (UITreeConnectionHandler parentNode in parentNodes)
             {
-                if (!parentNode) continue;
+                if (parentNode == null) continue;
                 parentNode.UpdateAllConnections();
             }
         }

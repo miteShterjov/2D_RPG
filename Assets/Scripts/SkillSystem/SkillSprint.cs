@@ -47,6 +47,7 @@ namespace SkillSystem
         {
             if (UpgradeIsUnlocked(SkillUpgradeType.SprintCloneOnStartAndArrival)) CreateClone();
             if (UpgradeIsUnlocked(SkillUpgradeType.SprintShardOnStartAndArrival)) CreateShard();
+            if (UpgradeIsUnlocked(SkillUpgradeType.SprintShardOnArrival)) CreateShard();
         }
         
         private void CreateShard()

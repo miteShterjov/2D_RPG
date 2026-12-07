@@ -27,7 +27,5 @@ namespace SkillSystem
             amountToPierce--;
             DamageEnemiesInRange(transform, radius);
         }
-        
-        
     }
 }

@@ -174,15 +174,6 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
                     ""initialStateCheck"": false
                 },
                 {
-                    ""name"": ""Sprint"",
-                    ""type"": ""Button"",
-                    ""id"": ""641cd816-40e6-41b4-8c3d-04687c349290"",
-                    ""expectedControlType"": """",
-                    ""processors"": """",
-                    ""interactions"": """",
-                    ""initialStateCheck"": false
-                },
-                {
                     ""name"": ""RangeAttack"",
                     ""type"": ""Button"",
                     ""id"": ""dd3c2891-f893-46f8-85de-987dc7e9d66a"",
@@ -199,24 +190,6 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": true
-                },
-                {
-                    ""name"": ""SpellCast"",
-                    ""type"": ""Button"",
-                    ""id"": ""8ddacb86-479a-4dcf-a52e-97f0798643cf"",
-                    ""expectedControlType"": """",
-                    ""processors"": """",
-                    ""interactions"": """",
-                    ""initialStateCheck"": false
-                },
-                {
-                    ""name"": ""UltimateCast"",
-                    ""type"": ""Button"",
-                    ""id"": ""bf2b22c7-87c3-44bc-8108-c888944a4e49"",
-                    ""expectedControlType"": """",
-                    ""processors"": """",
-                    ""interactions"": """",
-                    ""initialStateCheck"": false
                 }
             ],
             ""bindings"": [
@@ -508,39 +481,6 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
                 },
                 {
                     ""name"": """",
-                    ""id"": ""f2e9ba44-c423-42a7-ad56-f20975884794"",
-                    ""path"": ""<Keyboard>/leftShift"",
-                    ""interactions"": """",
-                    ""processors"": """",
-                    ""groups"": ""Keyboard&Mouse"",
-                    ""action"": ""Sprint"",
-                    ""isComposite"": false,
-                    ""isPartOfComposite"": false
-                },
-                {
-                    ""name"": """",
-                    ""id"": ""8cbb2f4b-a784-49cc-8d5e-c010b8c7f4e6"",
-                    ""path"": ""<Gamepad>/leftStickPress"",
-                    ""interactions"": """",
-                    ""processors"": """",
-                    ""groups"": ""Gamepad"",
-                    ""action"": ""Sprint"",
-                    ""isComposite"": false,
-                    ""isPartOfComposite"": false
-                },
-                {
-                    ""name"": """",
-                    ""id"": ""d8bf24bf-3f2f-4160-a97c-38ec1eb520ba"",
-                    ""path"": ""<XRController>/trigger"",
-                    ""interactions"": """",
-                    ""processors"": """",
-                    ""groups"": ""XR"",
-                    ""action"": ""Sprint"",
-                    ""isComposite"": false,
-                    ""isPartOfComposite"": false
-                },
-                {
-                    ""name"": """",
                     ""id"": ""eb40bb66-4559-4dfa-9a2f-820438abb426"",
                     ""path"": ""<Keyboard>/space"",
                     ""interactions"": """",
@@ -668,28 +608,6 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""groups"": "";Keyboard&Mouse"",
                     ""action"": ""MouseAim"",
-                    ""isComposite"": false,
-                    ""isPartOfComposite"": false
-                },
-                {
-                    ""name"": """",
-                    ""id"": ""d32d01fd-a3c9-4353-b3d8-9cfec2ab0658"",
-                    ""path"": ""<Keyboard>/r"",
-                    ""interactions"": """",
-                    ""processors"": """",
-                    ""groups"": "";Keyboard&Mouse"",
-                    ""action"": ""SpellCast"",
-                    ""isComposite"": false,
-                    ""isPartOfComposite"": false
-                },
-                {
-                    ""name"": """",
-                    ""id"": ""8a2ae959-d2a8-49a2-b7a8-1b6352c34dab"",
-                    ""path"": ""<Keyboard>/f"",
-                    ""interactions"": """",
-                    ""processors"": """",
-                    ""groups"": "";Keyboard&Mouse"",
-                    ""action"": ""UltimateCast"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -1230,6 +1148,116 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
                     ""isPartOfComposite"": false
                 }
             ]
+        },
+        {
+            ""name"": ""ActionBar"",
+            ""id"": ""d5db7f89-6d2a-41be-8f91-f234bfde3638"",
+            ""actions"": [
+                {
+                    ""name"": ""Sprint"",
+                    ""type"": ""Button"",
+                    ""id"": ""5406f3a4-0c2e-40b2-b9e5-fa63058aef7b"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""PrimalShard"",
+                    ""type"": ""Button"",
+                    ""id"": ""eaab3122-aa94-43b2-8be5-092f3ccbf35c"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""VoidShadow"",
+                    ""type"": ""Button"",
+                    ""id"": ""d0159dd0-66f0-405d-9a04-245003b47675"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""DominionExpanding"",
+                    ""type"": ""Button"",
+                    ""id"": ""9a1e4c6c-cf6e-4518-b39a-9262ea375d6a"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                }
+            ],
+            ""bindings"": [
+                {
+                    ""name"": """",
+                    ""id"": ""8e09f9ed-c805-4a24-932a-31e4a1e03433"",
+                    ""path"": ""<Keyboard>/leftShift"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": ""Keyboard&Mouse"",
+                    ""action"": ""Sprint"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""6b02c107-6d50-4f3c-a452-f0afc9780e4c"",
+                    ""path"": ""<Gamepad>/leftStickPress"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": ""Gamepad"",
+                    ""action"": ""Sprint"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""50867fd8-9f61-4236-8e7c-1483e15dcdbd"",
+                    ""path"": ""<XRController>/trigger"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": ""XR"",
+                    ""action"": ""Sprint"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""e19f0cc2-0827-4dad-8bd6-b94ef2e34b1b"",
+                    ""path"": ""<Keyboard>/4"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";Keyboard&Mouse"",
+                    ""action"": ""PrimalShard"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""7910ef3d-28a3-4919-ac96-b5d79bf5b997"",
+                    ""path"": ""<Keyboard>/r"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";Keyboard&Mouse"",
+                    ""action"": ""VoidShadow"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""8033a879-62ed-4c55-94c5-e60f2fcb5748"",
+                    ""path"": ""<Keyboard>/f"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";Keyboard&Mouse"",
+                    ""action"": ""DominionExpanding"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                }
+            ]
         }
     ],
     ""controlSchemes"": [
@@ -1306,11 +1334,8 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
         m_Player_Jump = m_Player.FindAction("Jump", throwIfNotFound: true);
         m_Player_Previous = m_Player.FindAction("Previous", throwIfNotFound: true);
         m_Player_Next = m_Player.FindAction("Next", throwIfNotFound: true);
-        m_Player_Sprint = m_Player.FindAction("Sprint", throwIfNotFound: true);
         m_Player_RangeAttack = m_Player.FindAction("RangeAttack", throwIfNotFound: true);
         m_Player_MouseAim = m_Player.FindAction("MouseAim", throwIfNotFound: true);
-        m_Player_SpellCast = m_Player.FindAction("SpellCast", throwIfNotFound: true);
-        m_Player_UltimateCast = m_Player.FindAction("UltimateCast", throwIfNotFound: true);
         // UI
         m_UI = asset.FindActionMap("UI", throwIfNotFound: true);
         m_UI_Navigate = m_UI.FindAction("Navigate", throwIfNotFound: true);
@@ -1324,12 +1349,19 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
         m_UI_TrackedDevicePosition = m_UI.FindAction("TrackedDevicePosition", throwIfNotFound: true);
         m_UI_TrackedDeviceOrientation = m_UI.FindAction("TrackedDeviceOrientation", throwIfNotFound: true);
         m_UI_ToggleSkillTreeUI = m_UI.FindAction("ToggleSkillTreeUI", throwIfNotFound: true);
+        // ActionBar
+        m_ActionBar = asset.FindActionMap("ActionBar", throwIfNotFound: true);
+        m_ActionBar_Sprint = m_ActionBar.FindAction("Sprint", throwIfNotFound: true);
+        m_ActionBar_PrimalShard = m_ActionBar.FindAction("PrimalShard", throwIfNotFound: true);
+        m_ActionBar_VoidShadow = m_ActionBar.FindAction("VoidShadow", throwIfNotFound: true);
+        m_ActionBar_DominionExpanding = m_ActionBar.FindAction("DominionExpanding", throwIfNotFound: true);
     }
 
     ~@InputSystem_Actions()
     {
         UnityEngine.Debug.Assert(!m_Player.enabled, "This will cause a leak and performance issues, InputSystem_Actions.Player.Disable() has not been called.");
         UnityEngine.Debug.Assert(!m_UI.enabled, "This will cause a leak and performance issues, InputSystem_Actions.UI.Disable() has not been called.");
+        UnityEngine.Debug.Assert(!m_ActionBar.enabled, "This will cause a leak and performance issues, InputSystem_Actions.ActionBar.Disable() has not been called.");
     }
 
     /// <summary>
@@ -1414,11 +1446,8 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
     private readonly InputAction m_Player_Jump;
     private readonly InputAction m_Player_Previous;
     private readonly InputAction m_Player_Next;
-    private readonly InputAction m_Player_Sprint;
     private readonly InputAction m_Player_RangeAttack;
     private readonly InputAction m_Player_MouseAim;
-    private readonly InputAction m_Player_SpellCast;
-    private readonly InputAction m_Player_UltimateCast;
     /// <summary>
     /// Provides access to input actions defined in input action map "Player".
     /// </summary>
@@ -1467,10 +1496,6 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
         /// </summary>
         public InputAction @Next => m_Wrapper.m_Player_Next;
         /// <summary>
-        /// Provides access to the underlying input action "Player/Sprint".
-        /// </summary>
-        public InputAction @Sprint => m_Wrapper.m_Player_Sprint;
-        /// <summary>
         /// Provides access to the underlying input action "Player/RangeAttack".
         /// </summary>
         public InputAction @RangeAttack => m_Wrapper.m_Player_RangeAttack;
@@ -1478,14 +1503,6 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
         /// Provides access to the underlying input action "Player/MouseAim".
         /// </summary>
         public InputAction @MouseAim => m_Wrapper.m_Player_MouseAim;
-        /// <summary>
-        /// Provides access to the underlying input action "Player/SpellCast".
-        /// </summary>
-        public InputAction @SpellCast => m_Wrapper.m_Player_SpellCast;
-        /// <summary>
-        /// Provides access to the underlying input action "Player/UltimateCast".
-        /// </summary>
-        public InputAction @UltimateCast => m_Wrapper.m_Player_UltimateCast;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -1539,21 +1556,12 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
             @Next.started += instance.OnNext;
             @Next.performed += instance.OnNext;
             @Next.canceled += instance.OnNext;
-            @Sprint.started += instance.OnSprint;
-            @Sprint.performed += instance.OnSprint;
-            @Sprint.canceled += instance.OnSprint;
             @RangeAttack.started += instance.OnRangeAttack;
             @RangeAttack.performed += instance.OnRangeAttack;
             @RangeAttack.canceled += instance.OnRangeAttack;
             @MouseAim.started += instance.OnMouseAim;
             @MouseAim.performed += instance.OnMouseAim;
             @MouseAim.canceled += instance.OnMouseAim;
-            @SpellCast.started += instance.OnSpellCast;
-            @SpellCast.performed += instance.OnSpellCast;
-            @SpellCast.canceled += instance.OnSpellCast;
-            @UltimateCast.started += instance.OnUltimateCast;
-            @UltimateCast.performed += instance.OnUltimateCast;
-            @UltimateCast.canceled += instance.OnUltimateCast;
         }
 
         /// <summary>
@@ -1592,21 +1600,12 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
             @Next.started -= instance.OnNext;
             @Next.performed -= instance.OnNext;
             @Next.canceled -= instance.OnNext;
-            @Sprint.started -= instance.OnSprint;
-            @Sprint.performed -= instance.OnSprint;
-            @Sprint.canceled -= instance.OnSprint;
             @RangeAttack.started -= instance.OnRangeAttack;
             @RangeAttack.performed -= instance.OnRangeAttack;
             @RangeAttack.canceled -= instance.OnRangeAttack;
             @MouseAim.started -= instance.OnMouseAim;
             @MouseAim.performed -= instance.OnMouseAim;
             @MouseAim.canceled -= instance.OnMouseAim;
-            @SpellCast.started -= instance.OnSpellCast;
-            @SpellCast.performed -= instance.OnSpellCast;
-            @SpellCast.canceled -= instance.OnSpellCast;
-            @UltimateCast.started -= instance.OnUltimateCast;
-            @UltimateCast.performed -= instance.OnUltimateCast;
-            @UltimateCast.canceled -= instance.OnUltimateCast;
         }
 
         /// <summary>
@@ -1846,6 +1845,135 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
     /// Provides a new <see cref="UIActions" /> instance referencing this action map.
     /// </summary>
     public UIActions @UI => new UIActions(this);
+
+    // ActionBar
+    private readonly InputActionMap m_ActionBar;
+    private List<IActionBarActions> m_ActionBarActionsCallbackInterfaces = new List<IActionBarActions>();
+    private readonly InputAction m_ActionBar_Sprint;
+    private readonly InputAction m_ActionBar_PrimalShard;
+    private readonly InputAction m_ActionBar_VoidShadow;
+    private readonly InputAction m_ActionBar_DominionExpanding;
+    /// <summary>
+    /// Provides access to input actions defined in input action map "ActionBar".
+    /// </summary>
+    public struct ActionBarActions
+    {
+        private @InputSystem_Actions m_Wrapper;
+
+        /// <summary>
+        /// Construct a new instance of the input action map wrapper class.
+        /// </summary>
+        public ActionBarActions(@InputSystem_Actions wrapper) { m_Wrapper = wrapper; }
+        /// <summary>
+        /// Provides access to the underlying input action "ActionBar/Sprint".
+        /// </summary>
+        public InputAction @Sprint => m_Wrapper.m_ActionBar_Sprint;
+        /// <summary>
+        /// Provides access to the underlying input action "ActionBar/PrimalShard".
+        /// </summary>
+        public InputAction @PrimalShard => m_Wrapper.m_ActionBar_PrimalShard;
+        /// <summary>
+        /// Provides access to the underlying input action "ActionBar/VoidShadow".
+        /// </summary>
+        public InputAction @VoidShadow => m_Wrapper.m_ActionBar_VoidShadow;
+        /// <summary>
+        /// Provides access to the underlying input action "ActionBar/DominionExpanding".
+        /// </summary>
+        public InputAction @DominionExpanding => m_Wrapper.m_ActionBar_DominionExpanding;
+        /// <summary>
+        /// Provides access to the underlying input action map instance.
+        /// </summary>
+        public InputActionMap Get() { return m_Wrapper.m_ActionBar; }
+        /// <inheritdoc cref="UnityEngine.InputSystem.InputActionMap.Enable()" />
+        public void Enable() { Get().Enable(); }
+        /// <inheritdoc cref="UnityEngine.InputSystem.InputActionMap.Disable()" />
+        public void Disable() { Get().Disable(); }
+        /// <inheritdoc cref="UnityEngine.InputSystem.InputActionMap.enabled" />
+        public bool enabled => Get().enabled;
+        /// <summary>
+        /// Implicitly converts an <see ref="ActionBarActions" /> to an <see ref="InputActionMap" /> instance.
+        /// </summary>
+        public static implicit operator InputActionMap(ActionBarActions set) { return set.Get(); }
+        /// <summary>
+        /// Adds <see cref="InputAction.started"/>, <see cref="InputAction.performed"/> and <see cref="InputAction.canceled"/> callbacks provided via <param cref="instance" /> on all input actions contained in this map.
+        /// </summary>
+        /// <param name="instance">Callback instance.</param>
+        /// <remarks>
+        /// If <paramref name="instance" /> is <c>null</c> or <paramref name="instance"/> have already been added this method does nothing.
+        /// </remarks>
+        /// <seealso cref="ActionBarActions" />
+        public void AddCallbacks(IActionBarActions instance)
+        {
+            if (instance == null || m_Wrapper.m_ActionBarActionsCallbackInterfaces.Contains(instance)) return;
+            m_Wrapper.m_ActionBarActionsCallbackInterfaces.Add(instance);
+            @Sprint.started += instance.OnSprint;
+            @Sprint.performed += instance.OnSprint;
+            @Sprint.canceled += instance.OnSprint;
+            @PrimalShard.started += instance.OnPrimalShard;
+            @PrimalShard.performed += instance.OnPrimalShard;
+            @PrimalShard.canceled += instance.OnPrimalShard;
+            @VoidShadow.started += instance.OnVoidShadow;
+            @VoidShadow.performed += instance.OnVoidShadow;
+            @VoidShadow.canceled += instance.OnVoidShadow;
+            @DominionExpanding.started += instance.OnDominionExpanding;
+            @DominionExpanding.performed += instance.OnDominionExpanding;
+            @DominionExpanding.canceled += instance.OnDominionExpanding;
+        }
+
+        /// <summary>
+        /// Removes <see cref="InputAction.started"/>, <see cref="InputAction.performed"/> and <see cref="InputAction.canceled"/> callbacks provided via <param cref="instance" /> on all input actions contained in this map.
+        /// </summary>
+        /// <remarks>
+        /// Calling this method when <paramref name="instance" /> have not previously been registered has no side-effects.
+        /// </remarks>
+        /// <seealso cref="ActionBarActions" />
+        private void UnregisterCallbacks(IActionBarActions instance)
+        {
+            @Sprint.started -= instance.OnSprint;
+            @Sprint.performed -= instance.OnSprint;
+            @Sprint.canceled -= instance.OnSprint;
+            @PrimalShard.started -= instance.OnPrimalShard;
+            @PrimalShard.performed -= instance.OnPrimalShard;
+            @PrimalShard.canceled -= instance.OnPrimalShard;
+            @VoidShadow.started -= instance.OnVoidShadow;
+            @VoidShadow.performed -= instance.OnVoidShadow;
+            @VoidShadow.canceled -= instance.OnVoidShadow;
+            @DominionExpanding.started -= instance.OnDominionExpanding;
+            @DominionExpanding.performed -= instance.OnDominionExpanding;
+            @DominionExpanding.canceled -= instance.OnDominionExpanding;
+        }
+
+        /// <summary>
+        /// Unregisters <param cref="instance" /> and unregisters all input action callbacks via <see cref="ActionBarActions.UnregisterCallbacks(IActionBarActions)" />.
+        /// </summary>
+        /// <seealso cref="ActionBarActions.UnregisterCallbacks(IActionBarActions)" />
+        public void RemoveCallbacks(IActionBarActions instance)
+        {
+            if (m_Wrapper.m_ActionBarActionsCallbackInterfaces.Remove(instance))
+                UnregisterCallbacks(instance);
+        }
+
+        /// <summary>
+        /// Replaces all existing callback instances and previously registered input action callbacks associated with them with callbacks provided via <param cref="instance" />.
+        /// </summary>
+        /// <remarks>
+        /// If <paramref name="instance" /> is <c>null</c>, calling this method will only unregister all existing callbacks but not register any new callbacks.
+        /// </remarks>
+        /// <seealso cref="ActionBarActions.AddCallbacks(IActionBarActions)" />
+        /// <seealso cref="ActionBarActions.RemoveCallbacks(IActionBarActions)" />
+        /// <seealso cref="ActionBarActions.UnregisterCallbacks(IActionBarActions)" />
+        public void SetCallbacks(IActionBarActions instance)
+        {
+            foreach (var item in m_Wrapper.m_ActionBarActionsCallbackInterfaces)
+                UnregisterCallbacks(item);
+            m_Wrapper.m_ActionBarActionsCallbackInterfaces.Clear();
+            AddCallbacks(instance);
+        }
+    }
+    /// <summary>
+    /// Provides a new <see cref="ActionBarActions" /> instance referencing this action map.
+    /// </summary>
+    public ActionBarActions @ActionBar => new ActionBarActions(this);
     private int m_KeyboardMouseSchemeIndex = -1;
     /// <summary>
     /// Provides access to the input control scheme.
@@ -1982,13 +2110,6 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnNext(InputAction.CallbackContext context);
         /// <summary>
-        /// Method invoked when associated input action "Sprint" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
-        /// </summary>
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
-        void OnSprint(InputAction.CallbackContext context);
-        /// <summary>
         /// Method invoked when associated input action "RangeAttack" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
         /// </summary>
         /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
@@ -2002,20 +2123,6 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnMouseAim(InputAction.CallbackContext context);
-        /// <summary>
-        /// Method invoked when associated input action "SpellCast" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
-        /// </summary>
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
-        void OnSpellCast(InputAction.CallbackContext context);
-        /// <summary>
-        /// Method invoked when associated input action "UltimateCast" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
-        /// </summary>
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
-        void OnUltimateCast(InputAction.CallbackContext context);
     }
     /// <summary>
     /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "UI" which allows adding and removing callbacks.
@@ -2101,5 +2208,41 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnToggleSkillTreeUI(InputAction.CallbackContext context);
+    }
+    /// <summary>
+    /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "ActionBar" which allows adding and removing callbacks.
+    /// </summary>
+    /// <seealso cref="ActionBarActions.AddCallbacks(IActionBarActions)" />
+    /// <seealso cref="ActionBarActions.RemoveCallbacks(IActionBarActions)" />
+    public interface IActionBarActions
+    {
+        /// <summary>
+        /// Method invoked when associated input action "Sprint" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnSprint(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "PrimalShard" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnPrimalShard(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "VoidShadow" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnVoidShadow(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "DominionExpanding" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnDominionExpanding(InputAction.CallbackContext context);
     }
 }

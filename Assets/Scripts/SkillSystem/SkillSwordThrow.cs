@@ -59,6 +59,7 @@ namespace SkillSystem
             GameObject newSword = Instantiate(swordPrefab, dots[1].position, Quaternion.identity);
             currentSword = newSword.GetComponent<SkillObjectSword>();
             currentSword.SetupSword(this, GetThrowPower());
+            SetSkillOnCooldown();
         }
 
         public void PredictTrajectory(Vector2 direction)

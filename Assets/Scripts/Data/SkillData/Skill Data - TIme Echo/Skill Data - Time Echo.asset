@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SkillSystem.SkillDataSO
   skillName: Time Echo
   description: 'Create a time echo of yourself that will destract the enemies. '
-  icon: {fileID: -1295930103, guid: 1c6a03e1e81a229f9a32a0c9925abc9c, type: 3}
+  icon: {fileID: 21300000, guid: 9bd8e3687bee627579f398834d7321ca, type: 3}
   skillCost: 1
   isUnlockedByDefault: 0
   skillType: 1

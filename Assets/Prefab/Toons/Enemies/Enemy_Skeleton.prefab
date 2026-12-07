@@ -471,6 +471,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyControl.EnemyHealthController
   currentHealth: 0
   isDead: 0
+  canTakeDamage: 1
   regenInterval: 1
   canRegen: 1
 --- !u!114 &6380721954393355336

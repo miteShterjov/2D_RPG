@@ -32,12 +32,12 @@ namespace PlayerStateMachine
             if (Player.playerCollision.IsGrounded && !_touchedGround)
             {
                 _touchedGround = true;
-                Anim.SetTrigger(JumpAttackTrigger);
-                Player.playerMove.SetVelocity(0, Rb.linearVelocity.y);
+                anim.SetTrigger(JumpAttackTrigger);
+                Player.playerMove.SetVelocity(0, rb.linearVelocity.y);
             }
             
-            if (TriggerCalled && Player.playerCollision.IsGrounded)
-                StateMachine.ChangeState(Player.IdleState);
+            if (triggerCalled && Player.playerCollision.IsGrounded)
+                stateMachine.ChangeState(Player.idleState);
         }
     }
 }

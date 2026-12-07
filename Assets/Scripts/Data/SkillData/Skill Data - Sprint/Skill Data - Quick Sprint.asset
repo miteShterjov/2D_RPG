@@ -12,8 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c511c84cab69bf9358e7807934dd417b, type: 3}
   m_Name: Skill Data - Quick Sprint
   m_EditorClassIdentifier: Assembly-CSharp::SkillSystem.SkillDataSO
+  skillName: Quick Sprint
+  description: 'Sprint to avoid attacks. You are immune to damage while sprinting. '
+  icon: {fileID: 21300000, guid: 313e87ea470e0691e96809a280f33096, type: 3}
   skillCost: 0
-  isUnlockedByDefault: 1
+  isUnlockedByDefault: 0
   skillType: 0
   upgradeData:
     upgradeType: 1
@@ -28,6 +31,3 @@ MonoBehaviour:
       shockDuration: 3
       shockDamageScale: 1
       shockChargeScale: 0.4
-  skillName: Quick Sprint
-  description: 'Sprint to avoid attacks. You are immune to damage while sprinting. '
-  icon: {fileID: -386173118, guid: 1c6a03e1e81a229f9a32a0c9925abc9c, type: 3}

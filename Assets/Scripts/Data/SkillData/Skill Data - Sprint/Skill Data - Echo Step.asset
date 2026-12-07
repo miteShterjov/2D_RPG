@@ -12,6 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c511c84cab69bf9358e7807934dd417b, type: 3}
   m_Name: Skill Data - Echo Step
   m_EditorClassIdentifier: Assembly-CSharp::SkillSystem.SkillDataSO
+  skillName: Echo Step
+  description: Crate a void shadow after image when you start your sprint. (The after
+    image inherits all upgrades.)
+  icon: {fileID: 21300000, guid: d6dd8fd7f0b4779248da449336e0d1f3, type: 3}
   skillCost: 2
   isUnlockedByDefault: 0
   skillType: 0
@@ -28,6 +32,3 @@ MonoBehaviour:
       shockDuration: 3
       shockDamageScale: 1
       shockChargeScale: 0.4
-  skillName: Echo Step
-  description: Crate a time echo before you sprint. (The echo inherits all upgrades.)
-  icon: {fileID: -343345366, guid: 1c6a03e1e81a229f9a32a0c9925abc9c, type: 3}

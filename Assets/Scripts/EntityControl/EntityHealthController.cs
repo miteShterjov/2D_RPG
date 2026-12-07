@@ -10,9 +10,10 @@ namespace EntityControl
         [Header("Health")]
         [SerializeField] private float currentHealth;
         [SerializeField] public bool isDead;
+        [SerializeField] public bool canTakeDamage = true;
 
-        [Header("Health Reget")] [SerializeField]
-        private float regenInterval = 1;
+        [Header("Health Reget")] 
+        [SerializeField] private float regenInterval = 1;
         [SerializeField] private bool canRegen = true;
 
         public float lastDamageTaken;
@@ -42,7 +43,7 @@ namespace EntityControl
             ElementType elementType, 
             Transform damageSource)
         {
-            if (isDead) return false;
+            if (isDead || !canTakeDamage) return false;
             if (IsAttackEvaded()) return false;
             if (damageSource == null) return false;
 
@@ -94,6 +95,8 @@ namespace EntityControl
             currentHealth = Mathf.Min(newHealth, maxHealth);
             UpdateHealthBar();
         }
+
+        public void SetCanTakeDamage(bool value) => this.canTakeDamage = value;
 
         private void RegenHealth()
         {

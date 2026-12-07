@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using EnemyControl;
 using UnityEngine;
-using UnityEngine.Serialization;
 
 namespace SkillSystem
 {
@@ -23,7 +22,7 @@ namespace SkillSystem
         [SerializeField] private int echoToCast = 8;
         [SerializeField] private float echoCastDomainSLow = 1;
         [SerializeField] private float echoCastDomainDuration = 6f;
-        [SerializeField] private float healthToRestoreWithEcho = 0.05f;
+        // [SerializeField] private float healthToRestoreWithEcho = 0.05f;
         
         private List<EnemyController> trappedTargets = new List<EnemyController>();
         private Transform currentTarget;
@@ -36,13 +35,10 @@ namespace SkillSystem
             spellCastTimer -= Time.deltaTime;
 
             if (currentTarget == null) currentTarget = FindTargetInDomain();
-            if (currentTarget != null && spellCastTimer < 0)
-            {
-                CastSpell(currentTarget);
-                spellCastTimer = 1 / spellsPerSecond;
-                currentTarget = null;
-            }
-
+            if (currentTarget == null || !(spellCastTimer < 0)) return;
+            CastSpell(currentTarget);
+            spellCastTimer = 1 / spellsPerSecond;
+            currentTarget = null;
         }
         
         public float GetDomainDuration()
@@ -69,9 +65,12 @@ namespace SkillSystem
 
         private int GetSpellToCast()
         {
-            if (upgradeType == SkillUpgradeType.DomainEchoSpam) return echoToCast;
-            else if (upgradeType == SkillUpgradeType.DomainShardSpam) return shardsToCast;
-            return 0;
+            return upgradeType switch
+            {
+                SkillUpgradeType.DomainEchoSpam => echoToCast,
+                SkillUpgradeType.DomainShardSpam => shardsToCast,
+                _ => 0
+            };
         }
         
         public bool InstantDomain()
@@ -99,18 +98,11 @@ namespace SkillSystem
 
         private Transform FindTargetInDomain()
         {
+            trappedTargets.RemoveAll(target => target == null || target.enemyHealth.isDead);
             if (trappedTargets.Count == 0) return null;
-
+            
             int randomIndex = Random.Range(0, trappedTargets.Count);
-            Transform target = trappedTargets[randomIndex].transform;
-
-            if (target == null)
-            {
-                trappedTargets.RemoveAt(randomIndex);
-                return null;
-            }
-
-            return target;
+            return trappedTargets[randomIndex].transform;
         }
 
         private void CastSpell(Transform target)

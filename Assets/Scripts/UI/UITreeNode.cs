@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using SkillSystem;
@@ -27,7 +28,8 @@ namespace UI
         private UISkillTree skillTree;
         private UITreeConnectionHandler connectionHandler;
 
-        private Color lastColor;
+        private Color colorBeforeHighlight;
+        private bool isNodeHighlighted;
         private Material originalIconMaterial;
         private Material grayscaleIconMaterial;
         private const string LockedColorHexString = "#9F9797";
@@ -61,12 +63,24 @@ namespace UI
         
         private void Start()
         {
-            if (skillData.isUnlockedByDefault) UnlockSkillPoint();
+            if (!skillData)
+            {
+                Debug.LogError("Skill tree node has no SkillDataSO assigned.", this);
+                return;
+            }
+
+            UnlockDefaultSkill();
         }
         
         private void OnValidate()
         {
             if (!skillData) return;
+            if (!skillIcon)
+            {
+                Debug.LogError("Skill tree node has no skill icon Image assigned.", this);
+                return;
+            }
+
             skillName = skillData.skillName;
             skillCost = skillData.skillCost;
             skillIcon.sprite = skillData.icon;
@@ -75,18 +89,16 @@ namespace UI
 
         public void OnPointerEnter(PointerEventData eventData)
         {   
-            uiHandler.skillToolTip.ShowToolTip(true, rectTransform, this);
-            
-            if (!isUnlocked || !isLocked) return;
+            if (uiHandler && uiHandler.skillToolTip)
+                uiHandler.skillToolTip.ShowToolTip(true, rectTransform, this);
             ToggleNodeHighlight(true);
         }
 
         public void OnPointerExit(PointerEventData eventData)
         {
-            uiHandler.skillToolTip.ShowToolTip(false, rectTransform);
-            
-            if (!isUnlocked || !isLocked) return;
-            ToggleNodeHighlight(true);
+            if (uiHandler && uiHandler.skillToolTip)
+                uiHandler.skillToolTip.ShowToolTip(false, rectTransform);
+            ToggleNodeHighlight(false);
         }
 
         public void OnPointerDown(PointerEventData eventData)
@@ -95,28 +107,45 @@ namespace UI
             else if(isLocked) uiHandler.skillToolTip.LockedSkillEffect();
         }
 
-        public void RefundsSkillPoints()
+        public int ResetNodeState()
         {
+            int refundedPoints = isUnlocked ? (skillData ? skillData.skillCost : skillCost) : 0;
             isUnlocked = false;
             isLocked = false;
             UpdateSkillIconColor(GetColorFromHex(LockedColorHexString));
             UpdateSkillIconGrayscale(true);
-            skillTree.AddSkillPoints(skillData.skillCost);
-            connectionHandler.ConnectionImageUnlocked(false);
+            if (connectionHandler) connectionHandler.ConnectionImageUnlocked(false);
+            return refundedPoints;
+        }
+
+        public void UnlockDefaultSkill()
+        {
+            if (skillData && skillData.isUnlockedByDefault) UnlockSkillPoint();
         }
 
         public void LockChildNodes()
         {
-             isLocked = true;
+            LockChildNodes(new HashSet<UITreeNode>());
+        }
 
-             foreach (UITreeNode node in connectionHandler.GetAllChildNodes())
-             {
-                 node.LockChildNodes();
-             }
+        private void LockChildNodes(HashSet<UITreeNode> visited)
+        {
+            if (!visited.Add(this)) return;
+            isLocked = true;
+
+            if (!connectionHandler)
+            {
+                Debug.LogError("Skill tree node has no connection handler.", this);
+                return;
+            }
+
+            foreach (UITreeNode node in connectionHandler.GetAllChildNodes())
+                if (node) node.LockChildNodes(visited);
         }
 
         private void OnDisable()
         {
+            if (isNodeHighlighted) ToggleNodeHighlight(false);
             if(isLocked) UpdateSkillIconColor(GetColorFromHex(LockedColorHexString));
             if(isUnlocked) UpdateSkillIconColor(Color.white);
             UpdateSkillIconGrayscale(!isUnlocked);
@@ -135,6 +164,7 @@ namespace UI
         private bool CanBeUnlocked()
         {
             if (isLocked || isUnlocked) return false;
+            if (!TryGetSkill(out _)) return false;
             
             if (!skillTree.HasEnoughSkillPoints(skillData.skillCost)) return false;
 
@@ -148,28 +178,80 @@ namespace UI
 
         private void UnlockSkillPoint()
         {
+            if (!TryGetSkill(out SkillBase skill)) return;
+
             isUnlocked = true;
             UpdateSkillIconColor(Color.white);
             UpdateSkillIconGrayscale(false);
             LockConflictedNodes();
             skillTree.SpendSkillPoints(skillData.skillCost);
             connectionHandler.ConnectionImageUnlocked(true);
+            skill.SetSkillUpgrade(skillData.upgradeData);
+        }
+
+        private bool TryGetSkill(out SkillBase skill)
+        {
+            skill = null;
+
+            if (!skillData)
+            {
+                Debug.LogError("Cannot unlock a skill tree node without SkillDataSO.", this);
+                return false;
+            }
 
             if (skillData.upgradeData == null)
             {
-                Debug.LogWarning($"Talent '{skillData.skillName}' has no upgrade data assigned.", this);
+                Debug.LogError($"Talent '{skillData.skillName}' has no upgrade data assigned.", this);
+                return false;
             }
-            else
+
+            if (!skillTree)
             {
-                skillTree.SkillsManager.GetSkillByType(skillData.skillType).SetSkillUpgrade(skillData.upgradeData);
+                Debug.LogError("Skill tree node is not under a UISkillTree.", this);
+                return false;
             }
+
+            if (!skillTree.skillsManager)
+            {
+                Debug.LogError("UISkillTree has no PlayerSkillsManager assigned.", this);
+                return false;
+            }
+
+            if (!Enum.IsDefined(typeof(SkillType), skillData.skillType))
+            {
+                Debug.LogError($"Talent '{skillData.skillName}' has an invalid skill type.", this);
+                return false;
+            }
+
+            skill = skillTree.skillsManager.GetSkillByType(skillData.skillType);
+            if (!skill)
+            {
+                Debug.LogError($"No player skill component is assigned for talent '{skillData.skillName}'.", this);
+                return false;
+            }
+
+            if (!connectionHandler)
+            {
+                Debug.LogError("Skill tree node has no connection handler.", this);
+                return false;
+            }
+
+            return true;
         }
 
         private void UpdateSkillIconColor(Color color)
         {
             if (!skillIcon) return;
-            lastColor = skillIcon.color;
-            skillIcon.color = color;
+
+            if (isNodeHighlighted)
+            {
+                colorBeforeHighlight = color;
+                skillIcon.color = GetHighlightColor();
+            }
+            else
+            {
+                skillIcon.color = color;
+            }
         }
 
         private void UpdateSkillIconGrayscale(bool isGrayscale)
@@ -180,11 +262,26 @@ namespace UI
 
         private void ToggleNodeHighlight(bool isHighlighted)
         {
+            if (!skillIcon || isNodeHighlighted == isHighlighted) return;
+
+            if (isHighlighted)
+            {
+                colorBeforeHighlight = skillIcon.color;
+                isNodeHighlighted = true;
+                skillIcon.color = GetHighlightColor();
+            }
+            else
+            {
+                isNodeHighlighted = false;
+                skillIcon.color = colorBeforeHighlight;
+            }
+        }
+
+        private static Color GetHighlightColor()
+        {
             Color highlightColor = Color.white * 0.9f;
             highlightColor.a = 1f;
-            Color colorToApply = isHighlighted ? highlightColor : lastColor;
-            
-            UpdateSkillIconColor(colorToApply);
+            return highlightColor;
         }
         
         private Color GetColorFromHex(string hex) => ColorUtility.TryParseHtmlString(hex, out Color color) ? color : Color.white;
@@ -202,9 +299,5 @@ namespace UI
             }
         }
 
-        public IEnumerator<UITreeNode> GetEnumerator()
-        {
-            throw new System.NotImplementedException();
-        }
     }
 }

@@ -37,6 +37,9 @@ namespace SkillSystem
         // ------ Domain Expansion ------
         DomainSlowingDown, // Create an area in which you slow down enemies by 90-100% . You can freely move and fight.
         DomainEchoSpam, // You can no longer move, but you spam enemy with Time Echo ability
-        DomainShardSpam // You can no longer move, but you spam enemy with Time Shard ability
+        DomainShardSpam, // You can no longer move, but you spam enemy with Time Shard ability
+
+        // Keep new values after existing values to preserve serialized talent data.
+        SprintShardOnArrival = 25 // Create a shard when Sprint ends
     }
 }

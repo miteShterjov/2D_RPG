@@ -25,9 +25,9 @@ namespace PlayerStateMachine
         {
             base.Update();
         
-            if (Rb.linearVelocity.y < 0) StateMachine.ChangeState(Player.FallState);
+            if (rb.linearVelocity.y < 0) stateMachine.ChangeState(Player.fallState);
         
-            if (Player.playerCollision.IsWallDetected) StateMachine.ChangeState(Player.WallSlideState);
+            if (Player.playerCollision.IsWallDetected) stateMachine.ChangeState(Player.wallSlideState);
         }
     }
 }

@@ -12,12 +12,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c511c84cab69bf9358e7807934dd417b, type: 3}
   m_Name: Skill Data - Irritated Shard
   m_EditorClassIdentifier: Assembly-CSharp::SkillSystem.SkillDataSO
+  skillName: Irritated Shard
+  description: 'Shard will fly towards nearerst enemy. '
+  icon: {fileID: -3013583149450871799, guid: 313e970e869d572e4a9c823c9d4dcf7f, type: 3}
   skillCost: 2
   isUnlockedByDefault: 0
   skillType: 2
   upgradeData:
     upgradeType: 7
     cooldown: 4
-  skillName: Irritated Shard
-  description: 'Shard will fly towards nearerst enemy. '
-  icon: {fileID: -1107686874, guid: 1c6a03e1e81a229f9a32a0c9925abc9c, type: 3}
+    damageScaleData:
+      physicalDamage: 1
+      elementalDamage: 1
+      chillDuration: 3
+      chillSlowMultiplier: 0.2
+      burnDuration: 3
+      burnDamageScale: 1
+      shockDuration: 3
+      shockDamageScale: 1
+      shockChargeScale: 0.4

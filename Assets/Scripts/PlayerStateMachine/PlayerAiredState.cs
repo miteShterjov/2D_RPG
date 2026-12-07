@@ -20,10 +20,10 @@ namespace PlayerStateMachine
             if (PlayerMove.MoveInput.x != 0) 
                 PlayerMove.SetVelocity(
                     PlayerMove.MoveInput.x * (PlayerMove.moveSpeed * PlayerMove.InAirMoveMultiplier), 
-                    Rb.linearVelocity.y);
+                    rb.linearVelocity.y);
             
             if (Player.playerMove.InputActions.Player.Attack.WasPressedThisFrame())
-                StateMachine.ChangeState(Player.JumpAttackState);
+                stateMachine.ChangeState(Player.jumpAttackState);
         }
     }
 }

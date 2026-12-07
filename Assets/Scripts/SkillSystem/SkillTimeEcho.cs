@@ -56,6 +56,7 @@ namespace SkillSystem
         {
             if (!CanUseSkill()) return;
             CreateTimeEcho();
+            SetSkillOnCooldown();
         }
 
         public float GetEchoDuration() => timeEchoDuration;

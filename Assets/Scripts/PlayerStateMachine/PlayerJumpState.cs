@@ -16,15 +16,15 @@ namespace PlayerStateMachine
         {
             base.Enter();
             Player.playerMove.SetVelocity(
-                Rb.linearVelocity.x, 
+                rb.linearVelocity.x, 
                 Player.playerMove.JumpForce);
         }
 
         public override void Update()
         {
             base.Update();
-            if (Rb.linearVelocity.y < 0 && StateMachine.CurrentState != Player.JumpAttackState) 
-                StateMachine.ChangeState(Player.FallState);
+            if (rb.linearVelocity.y < 0 && stateMachine.CurrentState != Player.jumpAttackState) 
+                stateMachine.ChangeState(Player.fallState);
         }
     }
 }

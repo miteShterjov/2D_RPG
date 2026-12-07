@@ -19,8 +19,8 @@ namespace PlayerStateMachine
         {
             this.Player = player;
         
-            Anim = player.Animator;
-            Rb = player.playerMove.rb;
+            anim = player.Animator;
+            rb = player.playerMove.rb;
             generalStats = player.generalStats;
             skillsManager = Player.skillsManager;
         }
@@ -29,18 +29,18 @@ namespace PlayerStateMachine
         {
             base.Update();
          
-            if (Player.playerMove.InputActions.Player.Sprint.WasPressedThisFrame()
+            if (Player.playerMove.InputActions.ActionBar.Sprint.WasPressedThisFrame()
                 && CanSprint()
                 && skillsManager.Sprint.TryConsumeSprintCharge())
             {
-                StateMachine.ChangeState(Player.SprintState);
+                stateMachine.ChangeState(Player.sprintState);
             }
             
-            if (Player.playerMove.InputActions.Player.UltimateCast.WasPressedThisFrame() 
+            if (Player.playerMove.InputActions.ActionBar.DominionExpanding.WasPressedThisFrame() 
                 && skillsManager.DomainExpansion.CanUseSkill())
             {
                 if (skillsManager.DomainExpansion.InstantDomain()) skillsManager.DomainExpansion.CreateDomain();
-                else StateMachine.ChangeState(Player.DomainExpandState);
+                else stateMachine.ChangeState(Player.domainExpandState);
                 
                 skillsManager.DomainExpansion.SetSkillOnCooldown();
             }
@@ -49,14 +49,15 @@ namespace PlayerStateMachine
         protected override void UpdateAnimationParams()
         {
             base.UpdateAnimationParams();
-            Anim.SetFloat(YVelocity, Rb.linearVelocity.y);
+            anim.SetFloat(YVelocity, rb.linearVelocity.y);
         }
 
         private bool CanSprint()
         {
             if (!skillsManager.Sprint.CanUseSprint()) return false;
             if (Player.playerCollision.IsWallDetected) return false;
-            if (StateMachine.CurrentState == Player.SprintState) return false;
+            if (stateMachine.CurrentState == Player.sprintState 
+                || stateMachine.CurrentState == Player.domainExpandState ) return false;
             return true;
         }
     }

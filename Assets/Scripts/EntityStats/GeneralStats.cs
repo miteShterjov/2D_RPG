@@ -205,7 +205,7 @@ namespace EntityStats
         [ContextMenu("Apply Default Stat Setup")]
         public void ApplyDefaultStatSetup()
         {
-            if (!defaultStatSetup)
+            if (defaultStatSetup == null)
             {
                 Debug.LogWarning("No default stat setup found.");
                 return;

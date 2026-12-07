@@ -32,7 +32,7 @@ namespace PlayerStateMachine
                 _noInputTimer += Time.deltaTime;
                 if (_noInputTimer >= NoInputGracePeriod)
                 {
-                    StateMachine.ChangeState(Player.IdleState);
+                    stateMachine.ChangeState(Player.idleState);
                     return;
                 }
             }
@@ -42,9 +42,9 @@ namespace PlayerStateMachine
             }
             
             if (PlayerMove.MoveInput.x == 0 || Player.playerCollision.IsWallDetected)
-                StateMachine.ChangeState(Player.IdleState);
+                stateMachine.ChangeState(Player.idleState);
 
-            PlayerMove.SetVelocity(PlayerMove.MoveInput.x * PlayerMove.moveSpeed, Rb.linearVelocity.y);
+            PlayerMove.SetVelocity(PlayerMove.MoveInput.x * PlayerMove.moveSpeed, rb.linearVelocity.y);
         }
     }
 }

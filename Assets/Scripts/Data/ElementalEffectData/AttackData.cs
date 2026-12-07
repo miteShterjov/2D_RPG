@@ -1,11 +1,13 @@
 using System;
 using EntityStats;
+using UnityEngine;
 
 namespace Data.ElementalEffectData
 {
     [Serializable]
     public class AttackData
     {
+        [Header("Attack Data Config")]
         public float physicalDamage;
         public float elementalDamage;
         public bool isCritical;

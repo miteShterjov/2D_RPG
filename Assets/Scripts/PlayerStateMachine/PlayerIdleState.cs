@@ -18,7 +18,7 @@ namespace PlayerStateMachine
         public override void Enter()
         {
             base.Enter();
-            Player.playerMove.SetVelocity(0, Rb.linearVelocity.y);
+            Player.playerMove.SetVelocity(0, rb.linearVelocity.y);
         }
 
         public override void Update()
@@ -28,7 +28,7 @@ namespace PlayerStateMachine
             if (Mathf.Approximately(PlayerMove.MoveInput.x, PlayerMove.FacingDir) && Player.playerCollision.IsWallDetected)
                 return;
             
-            if (Player.playerMove.MoveInput.x != 0) StateMachine.ChangeState(Player.MoveState);
+            if (Player.playerMove.MoveInput.x != 0) stateMachine.ChangeState(Player.moveState);
         }
     }
 }

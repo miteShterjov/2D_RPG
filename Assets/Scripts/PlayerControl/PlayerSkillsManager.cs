@@ -22,7 +22,15 @@ namespace PlayerControl
             TimeEcho = GetComponentInChildren<SkillTimeEcho>();
             DomainExpansion = GetComponentInChildren<SkillDomainExpansion>();
             
-            allSkills = GetComponentsInChildren<SkillBase>();
+            allSkills = GetComponentsInChildren<SkillBase>(true);
+            foreach (SkillBase skill in allSkills)
+                skill.CaptureInitialSkillState();
+        }
+
+        public void ResetSkillUpgrades()
+        {
+            foreach (SkillBase skill in allSkills)
+                skill.ResetSkillUpgrade();
         }
 
         public void ReduceAllSkillsCooldown(float amount)

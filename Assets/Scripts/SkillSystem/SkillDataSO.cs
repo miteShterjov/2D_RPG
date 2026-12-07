@@ -18,8 +18,6 @@ namespace SkillSystem
         public bool isUnlockedByDefault;
         public SkillType skillType;
         public UpgradeData upgradeData;
-        
-        
     }
     
     [Serializable]

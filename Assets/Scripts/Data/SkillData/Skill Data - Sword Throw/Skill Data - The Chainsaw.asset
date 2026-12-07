@@ -15,7 +15,7 @@ MonoBehaviour:
   skillName: The chainsaw
   description: 'The sword spins like a raging chainsaw dealing damage to all nearby
     enemies for N seconds. '
-  icon: {fileID: 539740680, guid: 1c6a03e1e81a229f9a32a0c9925abc9c, type: 3}
+  icon: {fileID: 21300000, guid: e3153bf03f9b6a919b72fd6b97a0200a, type: 3}
   skillCost: 0
   isUnlockedByDefault: 0
   skillType: 3

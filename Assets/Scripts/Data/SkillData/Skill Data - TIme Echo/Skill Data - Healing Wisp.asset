@@ -12,11 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c511c84cab69bf9358e7807934dd417b, type: 3}
   m_Name: Skill Data - Healing Wisp
   m_EditorClassIdentifier: Assembly-CSharp::SkillSystem.SkillDataSO
-  skillCost: 2
   skillName: Healing Wisp
   description: 'When the time echo dies from enemy attacks, it releases a healing
     wisp that moves towards your and heals you on contact. '
-  icon: {fileID: -1175930857, guid: 1c6a03e1e81a229f9a32a0c9925abc9c, type: 3}
+  icon: {fileID: 21300000, guid: a1969681954fb97058697b76a732e97c, type: 3}
+  skillCost: 2
   isUnlockedByDefault: 0
   skillType: 1
   upgradeData:

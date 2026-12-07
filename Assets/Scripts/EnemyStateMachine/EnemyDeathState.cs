@@ -16,13 +16,13 @@ namespace EnemyStateMachine
 
         public override void Enter()
         {
-            Anim.enabled = false;
-            Rb.gravityScale = 12;
-            Rb.linearVelocity = new Vector2(Rb.linearVelocity.x, DeathBounceForce);
+            anim.enabled = false;
+            rb.gravityScale = 12;
+            rb.linearVelocity = new Vector2(rb.linearVelocity.x, DeathBounceForce);
             
             Enemy.GetComponent<Collider2D>().enabled = false;
             
-            StateMachine.LockOffStateMachine();
+            stateMachine.LockOffStateMachine();
         }
     }
 }

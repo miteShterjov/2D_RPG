@@ -21,24 +21,24 @@ namespace EnemyNPCs
             InitEnemyStates();
         }
 
-        protected void Start() => StateMachine.ChangeState(IdleState);
+        protected void Start() => stateMachine.ChangeState(idleState);
         
         private void InitEnemyStates()
         {
-            IdleState = new EnemyIdleState(this, StateMachine, IdleAnimConst);
-            MoveState = new EnemyMoveState(this, StateMachine, MoveAnimConst);
-            AttackState = new EnemyAttackState(this, StateMachine, AttackAnimConst);
-            BattleState = new EnemyBattleState(this, StateMachine, BattleAnimConst);
-            DeathState = new EnemyDeathState(this, StateMachine, IdleAnimConst);
-            StunnedState = new EnemyStunnedState(this, StateMachine, StunnedAnimConst);
+            idleState = new EnemyIdleState(this, stateMachine, IdleAnimConst);
+            moveState = new EnemyMoveState(this, stateMachine, MoveAnimConst);
+            attackState = new EnemyAttackState(this, stateMachine, AttackAnimConst);
+            battleState = new EnemyBattleState(this, stateMachine, BattleAnimConst);
+            deathState = new EnemyDeathState(this, stateMachine, IdleAnimConst);
+            stunnedState = new EnemyStunnedState(this, stateMachine, StunnedAnimConst);
         }
 
         public void HandleCounterAttack()
         {
-            if (!CanBeCountered || StateMachine.CurrentState != AttackState) return;
+            if (!CanBeCountered || stateMachine.CurrentState != attackState) return;
             
             EnableCounterWindow(false);
-            StateMachine.ChangeState(StunnedState);
+            stateMachine.ChangeState(stunnedState);
         } 
     }
 }

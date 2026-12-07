@@ -35,7 +35,7 @@ namespace PlayerStateMachine
             CheckAndResetComboIndex();
             GenerateAttackVelocity();
     
-            Anim.SetInteger(AttackAnimIndexParam, _comboIndex);
+            anim.SetInteger(AttackAnimIndexParam, _comboIndex);
         }
         
         public override void Update()
@@ -46,7 +46,7 @@ namespace PlayerStateMachine
             if (Player.playerMove.InputActions.Player.Attack.WasPressedThisFrame())
                 QueNextAttack();
             
-            if (TriggerCalled) HandleStateExit();
+            if (triggerCalled) HandleStateExit();
         }
         
         public override void Exit()
@@ -60,11 +60,11 @@ namespace PlayerStateMachine
         {
             if (_comboAttackQueued)
             {
-                Anim.SetBool(AnimBoolName, false);
+                anim.SetBool(animBoolName, false);
                 Player.EnterAttackStateWithDelay();
             }
             else 
-                StateMachine.ChangeState(Player.IdleState);
+                stateMachine.ChangeState(Player.idleState);
         }
         
         private void QueNextAttack()
@@ -76,7 +76,7 @@ namespace PlayerStateMachine
         {
             _attackVelocityTimer -= Time.deltaTime;
             if (_attackVelocityTimer < 0) 
-                Player.playerMove.SetVelocity(0, Rb.linearVelocity.y);
+                Player.playerMove.SetVelocity(0, rb.linearVelocity.y);
         }
         
         private void GenerateAttackVelocity()

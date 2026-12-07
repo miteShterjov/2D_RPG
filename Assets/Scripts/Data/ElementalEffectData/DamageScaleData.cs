@@ -1,6 +1,5 @@
 using System;
 using UnityEngine;
-using UnityEngine.Serialization;
 
 namespace Data.ElementalEffectData
 {
@@ -11,7 +10,7 @@ namespace Data.ElementalEffectData
         public float physicalDamage = 1f;
         public float elementalDamage = 1f;
         
-        [Header("Chill")]
+        [Header("Frost")]
         public float chillDuration = 3f;
         public float chillSlowMultiplier = 0.2f;
         

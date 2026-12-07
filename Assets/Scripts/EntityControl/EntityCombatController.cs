@@ -9,13 +9,15 @@ namespace EntityControl
 {
     public class EntityCombatController : MonoBehaviour
     {
-        public Collider2D[] targetColliders;
-        public DamageScaleData basicAttackScale;
+        
         
         [Header("Target detection")]
         [SerializeField] private Transform targetCheck;
         [SerializeField] private float targetCheckRadius;
         [SerializeField] private LayerMask targetMask;
+        public Collider2D[] targetColliders;
+        [Header("Attack Stats")]
+        public DamageScaleData basicAttackScale;
 
         private EntityVFX entityVFX;
         private GeneralStats generalStats;
@@ -100,9 +102,8 @@ namespace EntityControl
 
         private void RemoveSlowDownEffect(int effectId, bool stopCoroutine)
         {
-            if (!slowDownEffects.TryGetValue(effectId, out SlowDownEffect effect)) return;
+            if (!slowDownEffects.Remove(effectId, out SlowDownEffect effect)) return;
 
-            slowDownEffects.Remove(effectId);
             if (stopCoroutine && effect.expirationCoroutine != null)
                 StopCoroutine(effect.expirationCoroutine);
 

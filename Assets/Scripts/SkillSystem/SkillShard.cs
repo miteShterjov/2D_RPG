@@ -35,10 +35,10 @@ namespace SkillSystem
 
         public void CreateRawShard(Transform target = null, bool shardsCanMove = false)
         {
-            bool canMove = shardsCanMove != false 
-                ? shardsCanMove : UpgradeIsUnlocked(SkillUpgradeType.ShardMoveToEnemy) 
-                                  || UpgradeIsUnlocked(SkillUpgradeType.ShardMultiCast);
-            
+            bool canMove = shardsCanMove
+                           || UpgradeIsUnlocked(SkillUpgradeType.ShardMoveToEnemy)
+                           || UpgradeIsUnlocked(SkillUpgradeType.ShardMultiCast);
+
             GameObject shard = Instantiate(shardPrefab, transform.position, Quaternion.identity);
             shard.GetComponent<SkillObjectShard>().SetupShard(
                 this,
@@ -59,9 +59,10 @@ namespace SkillSystem
         {
             if (!OnCooldown()) SetSkillOnCooldown();
 
-            SkillObjectShard explodedShard = currentShard;
+            if (currentShard == null) return;
+
+            currentShard.OnShardExplode -= ForceCooldown;
             currentShard = null;
-            if (explodedShard) explodedShard.OnShardExplode -= ForceCooldown;
         }
         
         private void HandleShardRegular()

@@ -8,12 +8,12 @@ namespace EntityControl
     {
         public Animator Animator { get; private set; }
         public Rigidbody2D Rb => entityMove.rb;
-        public GeneralStats generalStats;
          
-        public EntityMoveController entityMove;
-        public EntityCollisionController entityCollision;
+        [HideInInspector] public EntityMoveController entityMove;
+        [HideInInspector] public EntityCollisionController entityCollision;
+        [HideInInspector] public GeneralStats generalStats;
         
-        protected StateMachine StateMachine;
+        protected StateMachine stateMachine;
 
         protected virtual void Awake()
         {
@@ -28,7 +28,7 @@ namespace EntityControl
         {
         }
         
-        public void CallAnimTrigger() => StateMachine?.CurrentState?.CallAnimTrigger();
+        public void CallAnimTrigger() => stateMachine?.CurrentState?.CallAnimTrigger();
 
         public virtual void EntityDeath()
         {

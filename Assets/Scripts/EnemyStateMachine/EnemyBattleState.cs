@@ -33,13 +33,13 @@ namespace EnemyStateMachine
 
             if (playerHealth != null && playerHealth.isDead)
             {
-                StateMachine.ChangeState(Enemy.IdleState);
+                stateMachine.ChangeState(Enemy.idleState);
                 return;
             }
 
             if (ShouldEnemyRetreat())
             {
-                Rb.linearVelocity = new Vector2(
+                rb.linearVelocity = new Vector2(
                     Enemy.retreatVelocity.x * -DirectionToPlayer(),
                     Enemy.retreatVelocity.y
                 );
@@ -54,7 +54,7 @@ namespace EnemyStateMachine
     
             if (player == null)
             {
-                StateMachine.ChangeState(Enemy.IdleState);
+                stateMachine.ChangeState(Enemy.idleState);
                 return;
             }
 
@@ -66,13 +66,13 @@ namespace EnemyStateMachine
 
             if (IsPlayerCloseEnough() && Enemy.enemyCollision.isPlayerDetected)
             {
-                StateMachine.ChangeState(Enemy.AttackState);    
+                stateMachine.ChangeState(Enemy.attackState);    
                 return;
             }
 
             if (BattleTimeIsOver())
             {
-                StateMachine.ChangeState(Enemy.IdleState);
+                stateMachine.ChangeState(Enemy.idleState);
                 return;
             }
 

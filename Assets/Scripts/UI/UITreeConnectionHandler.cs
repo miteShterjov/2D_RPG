@@ -28,12 +28,8 @@ namespace UI
         private Image connectionImage;
         private Color originalColor;
 
+#if UNITY_EDITOR
         private bool validationUpdateScheduled;
-
-        private void Awake()
-        {
-            if (connectionImage) originalColor = connectionImage.color;
-        }
 
         private void OnValidate()
         {
@@ -42,6 +38,7 @@ namespace UI
             validationUpdateScheduled = true;
             EditorApplication.delayCall += UpdateConnectionsAfterValidation;
         }
+#endif
         
         public void ConnectionImageUnlocked(bool isUnlocked)
         {
@@ -51,17 +48,21 @@ namespace UI
 
         public UITreeNode[] GetAllChildNodes()
         {
+            if (connectionDetails == null) return Array.Empty<UITreeNode>();
+
             List<UITreeNode> allChildNodes = new List<UITreeNode>();
 
             foreach (UITreeConnectionDetails node in connectionDetails)
             {
-                if (node.childNode != null) 
-                    allChildNodes.Add(node.childNode.GetComponent<UITreeNode>());
+                if (node == null || !node.childNode) continue;
+                UITreeNode childNode = node.childNode.GetComponent<UITreeNode>();
+                if (childNode) allChildNodes.Add(childNode);
             }
             
             return allChildNodes.ToArray();
         }
 
+#if UNITY_EDITOR
         private void UpdateConnectionsAfterValidation()
         {
             validationUpdateScheduled = false;
@@ -69,8 +70,15 @@ namespace UI
 
             UpdateConnections();
         }
+#endif
         
-        private void SetConnectionImage(Image image) => connectionImage = image;
+        private void SetConnectionImage(Image image)
+        {
+            if (connectionImage == image) return;
+
+            connectionImage = image;
+            if (connectionImage) originalColor = connectionImage.color;
+        }
         
         private bool EnsureRectTransform()
         {
@@ -135,6 +143,13 @@ namespace UI
 
         public void UpdateAllConnections()
         {
+            UpdateAllConnections(new HashSet<UITreeConnectionHandler>());
+        }
+
+        private void UpdateAllConnections(HashSet<UITreeConnectionHandler> visited)
+        {
+            if (!visited.Add(this)) return;
+
             UpdateConnections();
 
             if (connectionDetails == null) return;
@@ -142,7 +157,7 @@ namespace UI
             foreach (UITreeConnectionDetails node in connectionDetails)
             {
                 if (node == null || !node.childNode) continue;
-                node.childNode.UpdateConnections();
+                node.childNode.UpdateAllConnections(visited);
             }
         }
     }

@@ -20,6 +20,10 @@ namespace SkillSystem
         [SerializeField] protected float cooldown;
         
         private float lastTimeUsed;
+        private SkillUpgradeType initialUpgradeType;
+        private float initialCooldown;
+        private DamageScaleData initialDamageScaleData;
+        private bool hasCapturedInitialState;
 
         protected virtual void Awake()
         {
@@ -27,7 +31,18 @@ namespace SkillSystem
             if (player == null) Debug.LogError("PlayerController player is null in SkillBase.cs!");
             skillsManager = player.GetComponent<PlayerSkillsManager>();
             entityHealthController = player.GetComponent<EntityHealthController>();
+            CaptureInitialSkillState();
             lastTimeUsed -= cooldown;
+        }
+
+        internal void CaptureInitialSkillState()
+        {
+            if (hasCapturedInitialState) return;
+
+            initialUpgradeType = upgradeType;
+            initialCooldown = cooldown;
+            initialDamageScaleData = damageScaleData;
+            hasCapturedInitialState = true;
         }
 
         public virtual void TryUseSkill()
@@ -39,6 +54,15 @@ namespace SkillSystem
             upgradeType = upgradeData.upgradeType;
             cooldown = upgradeData.cooldown;
             damageScaleData = upgradeData.damageScaleData ?? damageScaleData ?? new DamageScaleData();
+            ResetCooldown();
+        }
+
+        public void ResetSkillUpgrade()
+        {
+            upgradeType = initialUpgradeType;
+            cooldown = initialCooldown;
+            damageScaleData = initialDamageScaleData;
+            ResetCooldown();
         }
         
         public virtual bool CanUseSkill()
@@ -46,8 +70,8 @@ namespace SkillSystem
             if (upgradeType == SkillUpgradeType.None) return false;
             return !OnCooldown();
         }
-        
-        public void ResetCooldown() => lastTimeUsed = Time.time;
+
+        private void ResetCooldown() => lastTimeUsed = Time.time - cooldown;
         
         public void ReduceCooldownBy(float reduction) => lastTimeUsed -= reduction;
         

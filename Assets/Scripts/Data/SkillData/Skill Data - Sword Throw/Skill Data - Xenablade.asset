@@ -15,7 +15,7 @@ MonoBehaviour:
   skillName: Xenablade
   description: 'The sword will bounce between N targets in a certain range dealing
     damage on each bounce. '
-  icon: {fileID: 117673449, guid: 1c6a03e1e81a229f9a32a0c9925abc9c, type: 3}
+  icon: {fileID: 21300000, guid: 8fab62669719780b8b7637903d932635, type: 3}
   skillCost: 2
   isUnlockedByDefault: 0
   skillType: 3

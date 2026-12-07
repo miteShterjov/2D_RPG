@@ -20,7 +20,7 @@ MonoBehaviour:
   skillType: 4
   upgradeData:
     upgradeType: 24
-    cooldown: 120
+    cooldown: 60
     damageScaleData:
       physicalDamage: 1
       elementalDamage: 1

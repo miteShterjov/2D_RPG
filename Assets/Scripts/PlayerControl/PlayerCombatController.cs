@@ -12,7 +12,7 @@ namespace PlayerControl
         [SerializeField] private float counterRecovery = 0.25f;
 
         private PlayerMoveController moveController;
-        private PlayerCollisionController collisionController;
+        // private PlayerCollisionController collisionController;
         private PlayerController playerController;
         private float originalMoveSpeed;
         private float originalJumpForce;
@@ -25,7 +25,7 @@ namespace PlayerControl
         {
             base.Awake();
             moveController = GetComponent<PlayerMoveController>();
-            collisionController = GetComponent<PlayerCollisionController>();
+            // collisionController = GetComponent<PlayerCollisionController>();
             playerController = GetComponent<PlayerController>();
         }
 

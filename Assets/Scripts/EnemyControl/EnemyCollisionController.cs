@@ -32,8 +32,8 @@ namespace EnemyControl
 
         public void HandlePlayerDetection()
         {
-            RaycastHit2D hit = Physics2D.Raycast(transform.position, Vector2.right * Entity.entityMove.FacingDir,
-                aggroRange, playerMask | GroundMask);
+            RaycastHit2D hit = Physics2D.Raycast(transform.position, Vector2.right * entity.entityMove.FacingDir,
+                aggroRange, playerMask | groundMask);
             bool hitPlayer = hit.collider != null && hit.collider.gameObject.layer == LayerMask.NameToLayer(PlayerTag);
             if (hitPlayer)
             {
@@ -47,21 +47,21 @@ namespace EnemyControl
 
         private void HandleGroundCollision()
         {
-            isGrounded = Physics2D.Raycast(primaryGroundCheck.position, Vector2.down, groundCheckDistance, GroundMask);
+            isGrounded = Physics2D.Raycast(primaryGroundCheck.position, Vector2.down, groundCheckDistance, groundMask);
         }
 
         private void HandleWallCollision()
         {
             isWallDetected =
-                Physics2D.Raycast(primaryWallCheck.transform.position, Vector2.right * Entity.entityMove.FacingDir,
-                    wallCheckDistance, GroundMask) && Physics2D.Raycast(secondaryWallCheck.transform.position,
-                    Vector2.right * Entity.entityMove.FacingDir, wallCheckDistance, GroundMask);
+                Physics2D.Raycast(primaryWallCheck.transform.position, Vector2.right * entity.entityMove.FacingDir,
+                    wallCheckDistance, groundMask) && Physics2D.Raycast(secondaryWallCheck.transform.position,
+                    Vector2.right * entity.entityMove.FacingDir, wallCheckDistance, groundMask);
         }
 
         private void HandlePlayerCollision()
         {
-            RaycastHit2D hit = Physics2D.Raycast(transform.position, Vector2.right * Entity.entityMove.FacingDir,
-                aggroRange, playerMask | GroundMask);
+            RaycastHit2D hit = Physics2D.Raycast(transform.position, Vector2.right * entity.entityMove.FacingDir,
+                aggroRange, playerMask | groundMask);
             bool hitPlayer = hit.collider != null && hit.collider.gameObject.layer == LayerMask.NameToLayer(PlayerTag);
             if (hitPlayer)
             {
@@ -76,9 +76,9 @@ namespace EnemyControl
 
         protected override void OnDrawGizmos()
         {
-            if (Entity == null) Entity = GetComponent<EntityController>();
+            if (entity == null) entity = GetComponent<EntityController>();
             if (enemyController == null) enemyController = GetComponent<EnemyController>();
-            if (Entity == null || Entity.entityMove == null) return;
+            if (entity == null || entity.entityMove == null) return;
             if (enemyController == null) return;
             if (primaryGroundCheck == null || primaryWallCheck == null || secondaryWallCheck == null) return;
             
@@ -101,10 +101,10 @@ namespace EnemyControl
         {
             Gizmos.color = Color.blue;
             Gizmos.DrawLine(transform.position,
-                new Vector3(transform.position.x + (Entity.entityMove.FacingDir * enemyController.attackDistance),
+                new Vector3(transform.position.x + (entity.entityMove.FacingDir * enemyController.attackDistance),
                     transform.position.y));
             Gizmos.DrawWireSphere(
-                new Vector3(transform.position.x + (Entity.entityMove.FacingDir * enemyController.attackDistance),
+                new Vector3(transform.position.x + (entity.entityMove.FacingDir * enemyController.attackDistance),
                     transform.position.y), wireSphereRadius);
         }
 
@@ -112,8 +112,8 @@ namespace EnemyControl
         {
             Gizmos.color = isPlayerDetected ? Color.red : Color.yellow;
             Gizmos.DrawLine(transform.position,
-                transform.position + Vector3.right * aggroRange * Entity.entityMove.FacingDir);
-            Gizmos.DrawWireSphere(transform.position + Vector3.right * aggroRange * Entity.entityMove.FacingDir,
+                transform.position + Vector3.right * aggroRange * entity.entityMove.FacingDir);
+            Gizmos.DrawWireSphere(transform.position + Vector3.right * aggroRange * entity.entityMove.FacingDir,
                 wireSphereRadius);
         }
 
@@ -121,14 +121,14 @@ namespace EnemyControl
         {
             Gizmos.color = isWallDetected ? Color.green : Color.yellow;
             Gizmos.DrawLine(primaryWallCheck.position,
-                primaryWallCheck.position + Vector3.right * wallCheckDistance * Entity.entityMove.FacingDir);
+                primaryWallCheck.position + Vector3.right * wallCheckDistance * entity.entityMove.FacingDir);
             Gizmos.DrawWireSphere(
-                primaryWallCheck.position + Vector3.right * wallCheckDistance * Entity.entityMove.FacingDir,
+                primaryWallCheck.position + Vector3.right * wallCheckDistance * entity.entityMove.FacingDir,
                 wireSphereRadius);
             Gizmos.DrawLine(secondaryWallCheck.position,
-                secondaryWallCheck.position + Vector3.right * wallCheckDistance * Entity.entityMove.FacingDir);
+                secondaryWallCheck.position + Vector3.right * wallCheckDistance * entity.entityMove.FacingDir);
             Gizmos.DrawWireSphere(
-                secondaryWallCheck.position + Vector3.right * wallCheckDistance * Entity.entityMove.FacingDir,
+                secondaryWallCheck.position + Vector3.right * wallCheckDistance * entity.entityMove.FacingDir,
                 wireSphereRadius);
         }
 

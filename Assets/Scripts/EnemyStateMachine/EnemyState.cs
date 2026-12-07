@@ -18,8 +18,8 @@ namespace EnemyStateMachine
             string animBoolName) : base(stateMachine, animBoolName)
         {
             this.Enemy = enemy;
-            Rb = enemy.Rb;
-            Anim = enemy.Animator;
+            rb = enemy.Rb;
+            anim = enemy.Animator;
             generalStats = enemy.generalStats;
         }
 
@@ -31,9 +31,9 @@ namespace EnemyStateMachine
                 ? 0f
                 : Enemy.battleMoveSpeed / Enemy.enemyMove.moveSpeed;
             
-            Anim.SetFloat(EnemyState.BattleAnimSpeedMultiplier, battleAnimSpeedMultiplier);
-            Anim.SetFloat(MoveAnimSpeedMultiplier, Enemy.enemyMove.moveAnimSpeedMultiplier);
-            Anim.SetFloat(XVelocity, Rb.linearVelocity.x);
+            anim.SetFloat(EnemyState.BattleAnimSpeedMultiplier, battleAnimSpeedMultiplier);
+            anim.SetFloat(MoveAnimSpeedMultiplier, Enemy.enemyMove.moveAnimSpeedMultiplier);
+            anim.SetFloat(XVelocity, rb.linearVelocity.x);
         }
     }
 }

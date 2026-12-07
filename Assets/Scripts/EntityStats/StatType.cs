@@ -1,5 +1,3 @@
-using UnityEngine;
-
 namespace EntityStats
 {
     public enum StatType

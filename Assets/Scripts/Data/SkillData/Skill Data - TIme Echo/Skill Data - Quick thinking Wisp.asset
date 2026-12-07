@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SkillSystem.SkillDataSO
   skillName: Quick thinking
   description: 'The healing wisp decreases the cooldown of other actions by 1 second. '
-  icon: {fileID: 1651620835, guid: 1c6a03e1e81a229f9a32a0c9925abc9c, type: 3}
+  icon: {fileID: 21300000, guid: 8e5b386b5a2b8d6acb2328da12d30fe5, type: 3}
   skillCost: 3
   isUnlockedByDefault: 0
   skillType: 1

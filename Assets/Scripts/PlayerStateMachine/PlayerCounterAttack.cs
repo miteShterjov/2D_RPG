@@ -25,7 +25,7 @@ namespace PlayerStateMachine
 
             if (counterEnemy) playerCombat.PreformAttack();
 
-            Anim.SetBool(CounterAttackPerformed, counterEnemy);
+            anim.SetBool(CounterAttackPerformed, counterEnemy);
             stateTimer = playerCombat.GetCounterRecoveryDuration();
         }
         
@@ -33,11 +33,11 @@ namespace PlayerStateMachine
         {
             base.Update();
             
-            Player.playerMove.SetVelocity(0, Rb.linearVelocity.y);
+            Player.playerMove.SetVelocity(0, rb.linearVelocity.y);
            
-            if (TriggerCalled) StateMachine.ChangeState(Player.IdleState);
+            if (triggerCalled) stateMachine.ChangeState(Player.idleState);
             
-            if (stateTimer < 0 && !counterEnemy) StateMachine.ChangeState(Player.IdleState);
+            if (stateTimer < 0 && !counterEnemy) stateMachine.ChangeState(Player.idleState);
         }
     }
 }

@@ -26,10 +26,12 @@ namespace PlayerStateMachine
             base.Enter();
             
             originalPosition = Player.transform.position;
-            originalGravity = Rb.gravityScale;
+            originalGravity = rb.gravityScale;
             finalRiseDistance = GetAvailableRiseDistance();
             
             Player.playerMove.SetVelocity(0, Player.riseSpeed);
+            
+            Player.playerHealth.SetCanTakeDamage(false);
         }
 
         public override void Update()
@@ -48,8 +50,8 @@ namespace PlayerStateMachine
                  if (stateTimer < 0)
                  {
                      isLevitating = false;
-                     Rb.gravityScale = originalGravity;
-                     StateMachine.ChangeState(Player.IdleState);
+                     rb.gravityScale = originalGravity;
+                     stateMachine.ChangeState(Player.idleState);
                  }
                 
             }
@@ -59,13 +61,14 @@ namespace PlayerStateMachine
         {
             base.Exit();
             isDomainCreated = false;
+            Player.playerHealth.SetCanTakeDamage(true);
         }
 
         private void Levitate()
         {
             isLevitating = true;
-            Rb.linearVelocity = Vector2.zero;
-            Rb.gravityScale = 0;
+            rb.linearVelocity = Vector2.zero;
+            rb.gravityScale = 0;
 
             stateTimer = skillsManager.DomainExpansion.GetDomainDuration();
             
@@ -82,7 +85,7 @@ namespace PlayerStateMachine
                 Player.transform.position, 
                 Vector2.up, 
                 Player.riseMaxDistance,
-                Player.playerCollision.GroundMask);
+                Player.playerCollision.groundMask);
             
             return hit.collider != null ? hit.distance - 1 : Player.riseMaxDistance;
         }

@@ -31,13 +31,13 @@ namespace PlayerStateMachine
             base.Update();
             HandleWallSlide();
         
-            if (PlayerMove.InputActions.Player.Jump.WasPressedThisFrame()) StateMachine.ChangeState(Player.WallJump);
+            if (PlayerMove.InputActions.Player.Jump.WasPressedThisFrame()) stateMachine.ChangeState(Player.wallJump);
         
-            if (!PlayerCollision.IsWallDetected) StateMachine.ChangeState(Player.FallState);
+            if (!PlayerCollision.IsWallDetected) stateMachine.ChangeState(Player.fallState);
         
             if (PlayerCollision.IsGrounded)
             {
-                StateMachine.ChangeState(Player.IdleState);
+                stateMachine.ChangeState(Player.idleState);
                 PlayerMove.FlipEntitySprite();
             }
 
@@ -51,8 +51,8 @@ namespace PlayerStateMachine
 
         private void HandleWallSlide()
         {
-            if (PlayerMove.MoveInput.y < 0) PlayerMove.SetVelocity(PlayerMove.MoveInput.x,Rb.linearVelocity.y);
-            else PlayerMove.SetVelocity(PlayerMove.MoveInput.x, Rb.linearVelocity.y * PlayerMove.wallSlideSlowMultiplier);
+            if (PlayerMove.MoveInput.y < 0) PlayerMove.SetVelocity(PlayerMove.MoveInput.x,rb.linearVelocity.y);
+            else PlayerMove.SetVelocity(PlayerMove.MoveInput.x, rb.linearVelocity.y * PlayerMove.wallSlideSlowMultiplier);
         }
     }
 }

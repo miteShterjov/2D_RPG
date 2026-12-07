@@ -20,13 +20,13 @@ namespace EnemyStateMachine
             Enemy.EnableCounterWindow(false);
         
             stateTimer = Enemy.stunnedDuration;
-            Rb.linearVelocity = new Vector2(Enemy.stunnedVelocity.x * -Enemy.enemyMove.FacingDir, Enemy.stunnedVelocity.y);
+            rb.linearVelocity = new Vector2(Enemy.stunnedVelocity.x * -Enemy.enemyMove.FacingDir, Enemy.stunnedVelocity.y);
         }
 
         public override void Update()
         {
             base.Update();
-            if (stateTimer < 0) StateMachine.ChangeState(Enemy.IdleState);
+            if (stateTimer < 0) stateMachine.ChangeState(Enemy.idleState);
         }
     }
 }

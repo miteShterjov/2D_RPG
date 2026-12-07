@@ -19,32 +19,33 @@ namespace EnemyControl
         [SerializeField] public Vector2 stunnedVelocity = new Vector2(3f, 3f);
         public bool cabBeStunned;
 
-        public EnemyIdleState IdleState;
-        public EnemyMoveState MoveState;
-        public EnemyAttackState AttackState;
-        public EnemyBattleState BattleState;
-        protected EnemyDeathState DeathState;
-        protected EnemyStunnedState StunnedState;
+        public EnemyIdleState idleState;
+        public EnemyMoveState moveState;
+        public EnemyAttackState attackState;
+        public EnemyBattleState battleState;
+        protected EnemyDeathState deathState;
+        protected EnemyStunnedState stunnedState;
 
-        public bool IsAttackStateActive => StateMachine != null && StateMachine.CurrentState == AttackState;
+        public bool IsAttackStateActive => stateMachine != null && stateMachine.CurrentState == attackState;
         
-        public EnemyMoveController enemyMove;
-        public EnemyCollisionController enemyCollision;
-        public EnemyCombatController enemyCombat;
+        [HideInInspector] public EnemyMoveController enemyMove;
+        [HideInInspector] public EnemyCollisionController enemyCollision;
+        [HideInInspector] public EnemyCombatController enemyCombat;
+        [HideInInspector] public EnemyHealthController enemyHealth;
         
         public Transform Player { get; private set; }
 
         protected override void Awake()
         {
             base.Awake();
-            StateMachine = new StateMachine();
+            stateMachine = new StateMachine();
             InitEnemyControllers();
         }
 
         protected override void Update()
         {
             base.Update();
-            StateMachine.UpdateActiveState();
+            stateMachine.UpdateActiveState();
         }
 
         private void OnEnable() => PlayerController.OnPlayerDeath += HandlePlayerDeath;
@@ -55,30 +56,31 @@ namespace EnemyControl
         public override void EntityDeath()
         {
             base.EntityDeath();
-            StateMachine.ChangeState(DeathState);
+            stateMachine.ChangeState(deathState);
         }
 
         public void TryEnterBattleState(Transform player)
         {
-            if (StateMachine.CurrentState == BattleState) return;
-            if (StateMachine.CurrentState == AttackState) return;
+            if (stateMachine.CurrentState == battleState) return;
+            if (stateMachine.CurrentState == attackState) return;
             
             this.Player = player;
-            StateMachine.ChangeState(BattleState);
+            stateMachine.ChangeState(battleState);
         }
 
-        public void InitEnemyControllers()
+        private void InitEnemyControllers()
         {
             enemyMove = GetComponent<EnemyMoveController>();
             enemyCollision = GetComponent<EnemyCollisionController>();
             enemyCombat = GetComponent<EnemyCombatController>();
+            enemyHealth = GetComponent<EnemyHealthController>();
         }
 
-        public void HandlePlayerDeath()
+        private void HandlePlayerDeath()
         {
             Player = null;
-            if (StateMachine.CurrentState == DeathState || StateMachine.CurrentState == IdleState) return;
-            StateMachine.ChangeState(IdleState);
+            if (stateMachine.CurrentState == deathState || stateMachine.CurrentState == idleState) return;
+            stateMachine.ChangeState(idleState);
         }
     }
 }

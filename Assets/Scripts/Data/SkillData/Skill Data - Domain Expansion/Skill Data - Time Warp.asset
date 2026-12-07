@@ -20,14 +20,14 @@ MonoBehaviour:
   skillType: 4
   upgradeData:
     upgradeType: 22
-    cooldown: 120
+    cooldown: 60
     damageScaleData:
-      physicalDamage: 1
-      elementalDamage: 1
-      chillDuration: 3
-      chillSlowMultiplier: 0.2
-      burnDuration: 3
-      burnDamageScale: 1
-      shockDuration: 3
-      shockDamageScale: 1
-      shockChargeScale: 0.4
+      physicalDamage: 0
+      elementalDamage: 0
+      chillDuration: 0
+      chillSlowMultiplier: 0
+      burnDuration: 0
+      burnDamageScale: 0
+      shockDuration: 0
+      shockDamageScale: 0
+      shockChargeScale: 0
