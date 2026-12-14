@@ -1,7 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Enums;
 using SkillSystem;
+using SystemSkills;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -63,7 +65,7 @@ namespace UI
         
         private void Start()
         {
-            if (!skillData)
+            if (skillData == null)
             {
                 Debug.LogError("Skill tree node has no SkillDataSO assigned.", this);
                 return;
@@ -74,8 +76,8 @@ namespace UI
         
         private void OnValidate()
         {
-            if (!skillData) return;
-            if (!skillIcon)
+            if (skillData == null) return;
+            if (skillIcon == null)
             {
                 Debug.LogError("Skill tree node has no skill icon Image assigned.", this);
                 return;
@@ -123,7 +125,7 @@ namespace UI
             if (skillData && skillData.isUnlockedByDefault) UnlockSkillPoint();
         }
 
-        public void LockChildNodes()
+        private void LockChildNodes()
         {
             LockChildNodes(new HashSet<UITreeNode>());
         }
@@ -133,14 +135,14 @@ namespace UI
             if (!visited.Add(this)) return;
             isLocked = true;
 
-            if (!connectionHandler)
+            if (connectionHandler == null)
             {
                 Debug.LogError("Skill tree node has no connection handler.", this);
                 return;
             }
 
             foreach (UITreeNode node in connectionHandler.GetAllChildNodes())
-                if (node) node.LockChildNodes(visited);
+                node.LockChildNodes(visited);
         }
 
         private void OnDisable()
@@ -153,10 +155,9 @@ namespace UI
 
         private void OnDestroy()
         {
-            if (skillIcon && skillIcon.material == grayscaleIconMaterial)
-                skillIcon.material = originalIconMaterial;
+            skillIcon.material = originalIconMaterial;
 
-            if (!grayscaleIconMaterial) return;
+            if (grayscaleIconMaterial == null) return;
             if (Application.isPlaying) Destroy(grayscaleIconMaterial);
             else DestroyImmediate(grayscaleIconMaterial);
         }
@@ -193,7 +194,7 @@ namespace UI
         {
             skill = null;
 
-            if (!skillData)
+            if (skillData == null)
             {
                 Debug.LogError("Cannot unlock a skill tree node without SkillDataSO.", this);
                 return false;
@@ -205,13 +206,13 @@ namespace UI
                 return false;
             }
 
-            if (!skillTree)
+            if (skillTree == null)
             {
                 Debug.LogError("Skill tree node is not under a UISkillTree.", this);
                 return false;
             }
 
-            if (!skillTree.skillsManager)
+            if (skillTree.skillsManager == null)
             {
                 Debug.LogError("UISkillTree has no PlayerSkillsManager assigned.", this);
                 return false;
@@ -224,13 +225,13 @@ namespace UI
             }
 
             skill = skillTree.skillsManager.GetSkillByType(skillData.skillType);
-            if (!skill)
+            if (skill == null)
             {
                 Debug.LogError($"No player skill component is assigned for talent '{skillData.skillName}'.", this);
                 return false;
             }
 
-            if (!connectionHandler)
+            if (connectionHandler == null)
             {
                 Debug.LogError("Skill tree node has no connection handler.", this);
                 return false;
@@ -241,7 +242,7 @@ namespace UI
 
         private void UpdateSkillIconColor(Color color)
         {
-            if (!skillIcon) return;
+            if (skillIcon == null) return;
 
             if (isNodeHighlighted)
             {
@@ -256,13 +257,12 @@ namespace UI
 
         private void UpdateSkillIconGrayscale(bool isGrayscale)
         {
-            if (grayscaleIconMaterial)
-                grayscaleIconMaterial.SetFloat(GrayscalePropertyId, isGrayscale ? 1f : 0f);
+            grayscaleIconMaterial.SetFloat(GrayscalePropertyId, isGrayscale ? 1f : 0f);
         }
 
         private void ToggleNodeHighlight(bool isHighlighted)
         {
-            if (!skillIcon || isNodeHighlighted == isHighlighted) return;
+            if (skillIcon == null || isNodeHighlighted == isHighlighted) return;
 
             if (isHighlighted)
             {
@@ -292,12 +292,11 @@ namespace UI
 
             foreach (UITreeNode conflictedNode in conflictedNodes)
             {
-                if (!conflictedNode) continue;
+                if (conflictedNode == null) continue;
                 conflictedNode.isLocked = true;
                 conflictedNode.LockChildNodes();
                 conflictedNode.UpdateSkillIconColor(lockedColor);
             }
         }
-
     }
 }

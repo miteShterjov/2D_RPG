@@ -1,7 +1,7 @@
 using System;
 using System.Collections;
 using Data.ElementalEffectData;
-using EntityStats;
+using SystemStats;
 using UnityEngine;
 
 namespace EntityControl

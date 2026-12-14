@@ -1,5 +1,5 @@
-using EntityStats;
 using Interface;
+using SystemStats;
 using UnityEngine;
 using UnityEngine.UI;
 

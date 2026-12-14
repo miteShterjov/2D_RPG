@@ -1,5 +1,5 @@
 using EntityStateMachine;
-using EntityStats;
+using SystemStats;
 using UnityEngine;
 
 namespace EntityControl

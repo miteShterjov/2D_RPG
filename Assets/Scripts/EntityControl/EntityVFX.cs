@@ -1,5 +1,5 @@
 using System.Collections;
-using EntityStats;
+using SystemStats;
 using UnityEngine;
 
 namespace EntityControl

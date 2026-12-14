@@ -1,5 +1,5 @@
 using EntityControl;
-using EntityStats;
+using SystemStats;
 using UnityEngine;
 
 namespace EnemyControl

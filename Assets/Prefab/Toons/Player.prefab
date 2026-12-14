@@ -41,11 +41,10 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 9149779312022918341}
+  - {fileID: 3408847670737762906}
   - {fileID: 5923046256328327210}
   - {fileID: 2877779152174619305}
-  - {fileID: 1330586724471789827}
-  - {fileID: 7577724702757258640}
-  - {fileID: 4980924674023252399}
+  - {fileID: 7596145977814267608}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!50 &5992268644102795721
@@ -124,9 +123,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 59135dc14a564386943c96617e834000, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerControl.PlayerController
-  generalStats: {fileID: 0}
   entityMove: {fileID: 0}
   entityCollision: {fileID: 0}
+  generalStats: {fileID: 0}
   attackVelocity:
   - {x: 3, y: 1.5}
   - {x: 1, y: 2.5}
@@ -134,6 +133,8 @@ MonoBehaviour:
   jumpAttackVelocity: {x: 5, y: -5}
   attackVelocityDuration: 0.1
   comboAttackResetTime: 1
+  riseSpeed: 25
+  riseMaxDistance: 3
   playerMove: {fileID: 408853671357599359}
   playerCollision: {fileID: 6842785540670126196}
   playerCombat: {fileID: 2004350872917850281}
@@ -196,6 +197,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 28d34164eadd4fd9804090ca0c413e7d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerControl.PlayerCombatController
+  targetCheck: {fileID: 4980924674023252399}
+  targetCheckRadius: 1.2
+  targetMask:
+    serializedVersion: 2
+    m_Bits: 512
   targetColliders: []
   basicAttackScale:
     physicalDamage: 1
@@ -207,11 +213,6 @@ MonoBehaviour:
     shockDuration: 3
     shockDamageScale: 1
     shockChargeScale: 0.4
-  targetCheck: {fileID: 4980924674023252399}
-  targetCheckRadius: 1.2
-  targetMask:
-    serializedVersion: 2
-    m_Bits: 512
   counterRecovery: 0.3
 --- !u!114 &4044141020632980510
 MonoBehaviour:
@@ -227,8 +228,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EntityControl.EntityHealthController
   currentHealth: 0
   isDead: 0
+  canTakeDamage: 1
   regenInterval: 1
   canRegen: 1
+  lastDamageTaken: 0
 --- !u!114 &4976343343824497588
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -245,7 +248,7 @@ MonoBehaviour:
   elementType: 3
   baseStats:
     maxHealth:
-      baseValue: 100
+      baseValue: 10000
       modifiers: []
     healthRegen:
       baseValue: 0
@@ -267,7 +270,7 @@ MonoBehaviour:
       baseValue: 1
       modifiers: []
     damage:
-      baseValue: 10
+      baseValue: 25
       modifiers: []
     critPower:
       baseValue: 0
@@ -282,10 +285,10 @@ MonoBehaviour:
       baseValue: 0
       modifiers: []
     iceDmg:
-      baseValue: 20
+      baseValue: 0
       modifiers: []
     lightningDmg:
-      baseValue: 0
+      baseValue: 45
       modifiers: []
   defenseStats:
     armor:
@@ -368,6 +371,59 @@ MonoBehaviour:
   imageEchoInterval: 0.02
   imageEchoPrefab: {fileID: 5602877208274838093, guid: 760c08d7378eedf86b16f32a8a75d345, type: 3}
   imageEchoLifetime: 0.5
+--- !u!1 &2538786592974283821
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3408847670737762906}
+  - component: {fileID: 4915359213950650755}
+  m_Layer: 8
+  m_Name: InventoryHolder
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3408847670737762906
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2538786592974283821}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4663950104954534451}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &4915359213950650755
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2538786592974283821}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aaf7cbf69c544b688a3398ee4ea3bbf1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SystemItems.InventoryPlayer
+  maxInventorySize: 10
+  itemList: []
+  equippedSlotsList:
+  - slotType: 1
+    equippedItemInSlot: {fileID: 0}
+  - slotType: 2
+    equippedItemInSlot: {fileID: 0}
+  - slotType: 3
+    equippedItemInSlot: {fileID: 0}
 --- !u!1 &3745823865213687573
 GameObject:
   m_ObjectHideFlags: 0
@@ -448,7 +504,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 226717623
-  m_SortingLayer: 3
+  m_SortingLayer: 4
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: e6a32347b572288cdb2ba149093a8002, type: 3}
@@ -495,6 +551,40 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 801f9814c51b4949b219f35ecd214cf4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerControl.PlayerAnimTriggersHandler
+--- !u!1 &3809583409135182231
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7596145977814267608}
+  m_Layer: 8
+  m_Name: CollisionChecks
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7596145977814267608
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3809583409135182231}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1330586724471789827}
+  - {fileID: 7577724702757258640}
+  - {fileID: 4980924674023252399}
+  m_Father: {fileID: 4663950104954534451}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &4432715737640900407
 GameObject:
   m_ObjectHideFlags: 0
@@ -519,12 +609,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4432715737640900407}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 4663950104954534451}
+  m_Father: {fileID: 7596145977814267608}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &7115390943661467154
 GameObject:
@@ -550,12 +640,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7115390943661467154}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -1.094, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: -1.0939999, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 4663950104954534451}
+  m_Father: {fileID: 7596145977814267608}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &7833357232467594964
 GameObject:
@@ -581,12 +671,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7833357232467594964}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1.1, y: -0.09, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 1.0999999, y: -0.089999974, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 4663950104954534451}
+  m_Father: {fileID: 7596145977814267608}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &8929439162964495453
 GameObject:
@@ -600,6 +690,8 @@ GameObject:
   - component: {fileID: 2628244492217991558}
   - component: {fileID: 7771649533735793115}
   - component: {fileID: 8048388245920284631}
+  - component: {fileID: 1652073119456538585}
+  - component: {fileID: 4166831479509704710}
   m_Layer: 8
   m_Name: SkillHolder
   m_TagString: Untagged
@@ -677,7 +769,7 @@ MonoBehaviour:
     shockDamageScale: 1
     shockChargeScale: 0.4
   skillsManager: {fileID: 0}
-  skillType: 0
+  skillType: 2
   upgradeType: 0
   cooldown: 0
   shardPrefab: {fileID: 7196596714474473085, guid: c5b395443ee4839338398c457f200a3f, type: 3}
@@ -716,11 +808,97 @@ MonoBehaviour:
   skillType: 3
   upgradeType: 0
   cooldown: 0
-  throwPower: 6
-  swordGravity: 3.5
   predictionDot: {fileID: 5603699385584208449, guid: 33249a435499ea30b8ef52fef51010ca, type: 3}
   numberOfDots: 20
   spaceBetweenDots: 0.05
+  swordThrowPrefab: {fileID: 888493842377615503, guid: 638f56d7af688c2e78c7b1f117eb83eb, type: 3}
+  regularThrowPower: 20
+  pierceSwordPrefab: {fileID: 8591990532236140483, guid: 5c4eac55936bf466dad7e9a737f482de, type: 3}
+  pierceAmountOfTargets: 2
+  pierceThrowPower: 30
+  spinSwordPrefab: {fileID: 276093202363675018, guid: 8c87ccaff8a07936985bfe575122582f, type: 3}
+  maxDistance: 7
+  attackPerSecond: 2
+  maxSpeedDuration: 3
+  spinThrowPower: 20
+  bounceSwordPrefab: {fileID: 8796741365166356730, guid: b8c1ec69bc80f207b8d3f08304d79045, type: 3}
+  bounceSpeed: 12
+  bounceCount: 4
+  bounceThrowPower: 20
+--- !u!114 &1652073119456538585
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8929439162964495453}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 333b8b84098c4297b7c6d92cbd224789, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SkillSystem.SkillTimeEcho
+  player: {fileID: 0}
+  entityHealthController: {fileID: 0}
+  damageScaleData:
+    physicalDamage: 1
+    elementalDamage: 1
+    chillDuration: 3
+    chillSlowMultiplier: 0.2
+    burnDuration: 3
+    burnDamageScale: 1
+    shockDuration: 3
+    shockDamageScale: 1
+    shockChargeScale: 0.4
+  skillsManager: {fileID: 0}
+  skillType: 1
+  upgradeType: 0
+  cooldown: 10
+  timeEchoPrefab: {fileID: 7288089831828468615, guid: 286d08d13b11f2795a9ce7429f5d60c1, type: 3}
+  timeEchoDuration: 10
+  maxAttacks: 3
+  duplicateChance: 0.8
+  damagePercentHeal: 0.3
+  cooldownReducedInSeconds: 0
+--- !u!114 &4166831479509704710
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8929439162964495453}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bd62f17f1ca94831a397d3b52d5b25cd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SkillSystem.SkillDomainExpansion
+  player: {fileID: 0}
+  entityHealthController: {fileID: 0}
+  damageScaleData:
+    physicalDamage: 1
+    elementalDamage: 1
+    chillDuration: 3
+    chillSlowMultiplier: 0.2
+    burnDuration: 3
+    burnDamageScale: 1
+    shockDuration: 3
+    shockDamageScale: 1
+    shockChargeScale: 0.4
+  skillsManager: {fileID: 0}
+  skillType: 4
+  upgradeType: 0
+  cooldown: 0
+  domainPrefab: {fileID: 7513751364572219601, guid: 7758405b60b04fff59c3d177df370e5f, type: 3}
+  maxDomainSize: 15
+  expandSize: 3
+  expandSpeed: 2
+  slowDownPercentage: 0.8
+  slowDownDomainDuration: 5
+  shardCastDomainSlow: 0.9
+  shardCastDomainDuration: 8
+  shardsToCast: 10
+  echoToCast: 8
+  echoCastDomainSLow: 1
+  echoCastDomainDuration: 6
 --- !u!1001 &1851318995167856733
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -1,4 +1,4 @@
-using EntityStats;
+using SystemStats;
 using UnityEngine;
 
 namespace Interface

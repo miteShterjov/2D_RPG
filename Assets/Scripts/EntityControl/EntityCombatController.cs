@@ -1,8 +1,8 @@
 using System.Collections;
 using System.Collections.Generic;
 using Data.ElementalEffectData;
-using EntityStats;
 using Interface;
+using SystemStats;
 using UnityEngine;
 
 namespace EntityControl

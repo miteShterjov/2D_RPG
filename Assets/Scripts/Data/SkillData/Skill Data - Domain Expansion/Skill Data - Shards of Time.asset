@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SkillSystem.SkillDataSO
   skillName: Shards of Time
   description: 'Each enemy traped in the time warp is struck by multiple time shards; '
-  icon: {fileID: -1511526701, guid: 1c6a03e1e81a229f9a32a0c9925abc9c, type: 3}
+  icon: {fileID: 21300000, guid: e629c82c94a1187a4955e12a650fab80, type: 3}
   skillCost: 4
   isUnlockedByDefault: 0
   skillType: 4
