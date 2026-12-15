@@ -30,7 +30,7 @@ namespace SystemItems
 
         protected void RemoveItem(InventoryItem itemToRemove)
         {
-            itemList.Remove(FindInventoryItem(itemToRemove.itemData));
+            itemList.Remove(itemToRemove);
             OnInventoryChanged?.Invoke();
         }
 

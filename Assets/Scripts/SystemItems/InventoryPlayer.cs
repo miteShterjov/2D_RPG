@@ -27,8 +27,7 @@ namespace SystemItems
                 return;
             }
 
-            InventoryItem inventoryItem = FindInventoryItem(item.itemData);
-            if (inventoryItem == null)
+            if (!itemList.Contains(item))
             {
                 Debug.LogWarning($"Item {item.itemData.itemName} is no longer in the inventory.", this);
                 return;
@@ -40,22 +39,73 @@ namespace SystemItems
                 return;
             }
 
-            InventoryEquipmentSlot availableSlot = equippedSlotsList.Find(slot =>
-                slot != null && slot.slotType == item.itemData.itemType && !slot.HasItemEquipped());
+            InventoryEquipmentSlot availableSlot = equippedSlotsList.Find(
+                slot => slot != null
+                        && slot.slotType == item.itemData.itemType
+                        && !slot.HasItemEquipped());
+
             if (availableSlot == null)
             {
-                Debug.LogWarning($"No empty equipment slot is configured for {item.itemData.itemType}.", this);
+                availableSlot = equippedSlotsList.Find(slot =>
+                    slot != null
+                    && slot.slotType == item.itemData.itemType
+                    && slot.HasItemEquipped());
+            }
+
+            if (availableSlot == null)
+            {
+                Debug.LogWarning($"No equipment slot is configured for {item.itemData.itemType}.", this);
                 return;
             }
 
-            EquipItem(inventoryItem, availableSlot);
+            EquipItem(item, availableSlot);
+        }
+
+        public void UnequipItem(InventoryItem itemToUnequip)
+        {
+            if (itemToUnequip == null || itemToUnequip.itemData == null)
+            {
+                Debug.LogWarning("Cannot unequip an item without item data.", this);
+                return;
+            }
+
+            if (equippedSlotsList == null)
+            {
+                Debug.LogWarning("No equipment slots are configured.", this);
+                return;
+            }
+
+            InventoryEquipmentSlot equippedSlot = equippedSlotsList.Find(slot =>
+                slot != null && slot.equippedItemInSlot == itemToUnequip);
+            if (equippedSlot == null)
+            {
+                Debug.LogWarning($"Item {itemToUnequip.itemData.itemName} is not equipped.", this);
+                return;
+            }
+
+            if (!CanAddItem())
+            {
+                Debug.LogWarning("No inventory space available to unequip this item.", this);
+                return;
+            }
+
+            equippedSlot.equippedItemInSlot.RemoveModifiers(playerStats);
+            equippedSlot.equippedItemInSlot = null;
+            AddItem(itemToUnequip);
         }
 
         private void EquipItem(InventoryItem itemToEquip, InventoryEquipmentSlot slot)
         {
+            InventoryItem itemToReturn = slot.HasItemEquipped() ? slot.equippedItemInSlot : null;
+            if (itemToReturn != null)
+                itemToReturn.RemoveModifiers(playerStats);
+
             slot.equippedItemInSlot = itemToEquip;
             slot.equippedItemInSlot.AddModifiers(playerStats);
             RemoveItem(itemToEquip);
+
+            if (itemToReturn != null)
+                AddItem(itemToReturn);
         }
         
     }

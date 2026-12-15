@@ -13,15 +13,15 @@ namespace UI
         [SerializeField] private Image itemIcon;
         [SerializeField] private TextMeshProUGUI itemStackSize;
         
-        private InventoryItem ItemInSlot { get; set; }
-        private InventoryPlayer playerInventory;
+        protected InventoryItem ItemInSlot { get; private set; }
+        protected InventoryPlayer playerInventory;
 
-        private void Awake()
+        protected void Awake()
         {
             playerInventory = GameObject.FindGameObjectWithTag("Player").GetComponentInChildren<InventoryPlayer>();
         }
 
-        public void OnPointerDown(PointerEventData eventData)
+        public virtual void OnPointerDown(PointerEventData eventData)
         {
             if (ItemInSlot == null) return;
             playerInventory.TryToEquipItem(ItemInSlot);

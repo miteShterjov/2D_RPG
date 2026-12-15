@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Equipment data -  Practice Sword
   m_EditorClassIdentifier: Assembly-CSharp::Data.Blueprint.EquipmentData
   itemName: Practice Sword
-  itemIcon: {fileID: -1384052921, guid: 1c6a03e1e81a229f9a32a0c9925abc9c, type: 3}
+  itemIcon: {fileID: 1657901510, guid: 17d8640922a908cd192d946208867c98, type: 3}
   itemType: 2
   maxStackSize: 1
   itemModifiers:

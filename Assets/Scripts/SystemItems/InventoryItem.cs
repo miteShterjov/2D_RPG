@@ -12,12 +12,14 @@ namespace SystemItems
         public ItemData itemData;
         public int stackSize = 1;
         public ItemModifier[] itemModifiers; 
+        [SerializeField] private string modifierSourceId;
 
         public InventoryItem(ItemData itemData)
         {
             this.itemData = itemData;
             itemModifiers = EquipmentData()?.itemModifiers;
-        }
+            modifierSourceId = itemData.itemName + " - " + Guid.NewGuid().ToString("N");
+       }
         
         // potential issue here, AddModifier() duration is set to infinity by default if not 
         // given, so the potential issue can be when gear is swaped. will see as we go along
@@ -26,7 +28,7 @@ namespace SystemItems
             foreach (ItemModifier itemModifier in itemModifiers)
             {
                 Stat statForModification = playerStats.GetStatByType(itemModifier.statType);
-                statForModification.AddModifier(itemData.itemName, itemModifier.value);
+                statForModification.AddModifier(ModifierSourceId(), itemModifier.value);
             }
         }
 
@@ -35,8 +37,16 @@ namespace SystemItems
             foreach (ItemModifier itemModifier in itemModifiers)
             {
                 Stat statForModification = playerStats.GetStatByType(itemModifier.statType);
-                statForModification.RemoveModifier(itemData.itemName);
+                statForModification.RemoveModifier(ModifierSourceId());
             }
+        }
+
+        private string ModifierSourceId()
+        {
+            if (string.IsNullOrEmpty(modifierSourceId))
+                modifierSourceId = Guid.NewGuid().ToString("N");
+
+            return modifierSourceId;
         }
         
         public bool CanAddStack() => stackSize < itemData.maxStackSize;
